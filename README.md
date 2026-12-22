@@ -1,2 +1,39 @@
 # Ig-wadownloader
-Belun stabil gays
+
+Website downloader serbaguna (Instagram & YouTube) dengan tampilan modern dan mode interaktif (hacker/game mode).
+
+## 🚀 Fitur Utama
+- **Instagram Downloader**: Mengunduh foto, video, Reels, dan Stories menggunakan RapidAPI proxy backend dengan dukungan **Multi API Key / Failover Otomatis** (`api/ig-proxy.js`).
+- **YouTube Scraper**: Mengunduh video dan audio YouTube menggunakan `yt-dlp` (`api/yt-scrape.py`).
+- **Antarmuka Responsif & Kustom**: Dilengkapi tema kustom dan mode interaktif.
+
+---
+
+## 🛠️ Konfigurasi & Deployment di Vercel
+
+Project ini sudah dikonfigurasi untuk berjalan di platform **Vercel** menggunakan file `vercel.json` yang mendukung layanan serverless Node.js dan Python (Flask/yt-dlp) secara bersamaan.
+
+### Multi API Key RapidAPI (Failover Otomatis):
+Sistem proxy Instagram sekarang mendukung beberapa API Key sekaligus. Jika key pertama habis kuotanya (status 401, 403, atau 429), sistem akan otomatis beralih ke key berikutnya sehingga downloader tetap bisa digunakan!
+
+Anda bisa menambahkan key di Vercel (Project Settings -> Environment Variables) dengan salah satu cara berikut:
+1. **Beberapa variabel terpisah**: `RAPIDAPI_KEY`, `RAPIDAPI_KEY_1`, `RAPIDAPI_KEY_2`, `RAPIDAPI_KEY_3`, dst.
+2. **Satu variabel dipisah koma**: `RAPIDAPI_KEYS=key_pertama,key_kedua,key_ketiga`
+
+### Dependensi Python:
+Dependensi untuk backend YouTube scraper terdaftar di `requirements.txt`:
+```txt
+flask==3.0.3
+instaloader==4.13.1
+yt-dlp
+```
+Vercel akan otomatis menginstal dependensi ini saat proses build.
+
+---
+
+## 📦 Pengembangan Lokal (Local Development)
+1. Install dependensi Python:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Jalankan Flask server atau Vercel CLI (`vercel dev`) untuk mencoba endpoint lokal.

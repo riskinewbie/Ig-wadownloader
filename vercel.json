@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/yt-scrape.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "api/ig-scrape.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "api/ig-proxy.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/yt-scrape",
+      "destination": "/api/yt-scrape.py"
+    },
+    {
+      "src": "/api/ig-scrape",
+      "destination": "/api/ig-scrape.py"
+    },
+    {
+      "src": "/api/ig-proxy",
+      "destination": "/api/ig-proxy.js"
+    },
+    {
+      "src": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
