@@ -3551,6 +3551,351 @@
                 font-size: 11.5px;
             }
         }
+
+        /* ============================================================
+           CHIP BERFUNGSI + PANEL INFO (bottom sheet)
+           ============================================================ */
+        .feature-chips button {
+            flex: 1 1 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 44px;
+            padding: 10px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: floaty 3.4s ease-in-out infinite alternate;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .feature-chips button:nth-child(2) { animation-delay: 0.5s; }
+        .feature-chips button:nth-child(3) { animation-delay: 1s; }
+
+        .feature-chips button .ic {
+            width: 15px;
+            height: 15px;
+        }
+
+        .feature-chips button:hover {
+            transform: translateY(-2px);
+            color: var(--text);
+        }
+
+        .feature-chips button:active {
+            transform: scale(0.95);
+        }
+
+        .feature-chips button.chip-on {
+            background: var(--pop);
+            border-color: var(--pop);
+            color: var(--pop-ink);
+            box-shadow: 4px 4px 0 #ff2e88;
+        }
+
+        html[data-pop="ngegas"] .feature-chips button {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background: #151522;
+            color: #fff;
+            box-shadow: 4px 4px 0 #7c3aed;
+        }
+
+        html[data-pop="ngegas"] .feature-chips button.chip-on {
+            background: #ff2e88;
+            color: #fff;
+            box-shadow: 4px 4px 0 var(--pop);
+        }
+
+        .sheet-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            background: rgba(5, 3, 16, 0.66);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .sheet-overlay.show {
+            display: flex;
+        }
+
+        .sheet {
+            width: min(560px, calc(100vw - 24px));
+            max-height: 86vh;
+            overflow-y: auto;
+            margin-bottom: max(12px, env(safe-area-inset-bottom));
+            padding: 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(24, 18, 48, 0.96);
+            color: var(--text);
+            box-shadow: 6px 6px 0 rgba(255, 46, 136, 0.85);
+            animation: sheetIn 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+        }
+
+        @keyframes sheetIn {
+            from { opacity: 0; transform: translateY(34px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .sheet-head h2 {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0;
+            font-size: 19px;
+            font-weight: 950;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .sheet-head h2 .ic {
+            width: 21px;
+            height: 21px;
+            color: var(--pop);
+        }
+
+        .sheet-close {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text);
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+        }
+
+        .sheet-close:hover {
+            transform: rotate(90deg);
+            background: #ff2e88;
+        }
+
+        .sheet p {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        .sheet-list {
+            margin: 0 0 16px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .sheet-list li {
+            display: flex;
+            gap: 9px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+        .sheet-list li:last-child { border-bottom: none; }
+
+        .sheet-list .ic {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            color: var(--pop);
+        }
+
+        .sheet-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sheet-row b {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .sheet-row small {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .mini-switch {
+            position: relative;
+            width: 54px;
+            height: 30px;
+            flex: 0 0 auto;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .mini-switch::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 0.4s cubic-bezier(0.34, 1.7, 0.64, 1);
+        }
+
+        .mini-switch[aria-checked="true"] {
+            background: var(--pop);
+            box-shadow: 3px 3px 0 #ff2e88;
+        }
+
+        .mini-switch[aria-checked="true"]::after {
+            transform: translateX(24px);
+            background: var(--pop-ink);
+        }
+
+        .quality-options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .quality-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .quality-option:hover { transform: translateY(-1px); }
+
+        .quality-option .ic {
+            width: 20px;
+            height: 20px;
+            color: var(--pop);
+        }
+
+        .quality-option b {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .quality-option small {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .quality-option.selected {
+            background: var(--pop);
+            border-color: var(--pop);
+            color: var(--pop-ink);
+            box-shadow: 4px 4px 0 #ff2e88;
+        }
+
+        .quality-option.selected .ic { color: var(--pop-ink); }
+        .quality-option.selected small { color: rgba(20, 20, 10, 0.72); }
+
+        .sheet-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sheet-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1 1 150px;
+            min-height: 46px;
+            padding: 11px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .sheet-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 3px 3px 0 rgba(247, 255, 60, 0.9);
+        }
+
+        .sheet-btn.primary {
+            background: var(--pop);
+            border-color: var(--pop);
+            color: var(--pop-ink);
+            box-shadow: 4px 4px 0 #ff2e88;
+        }
+
+        .dl-btn.recommended {
+            background: var(--pop) !important;
+            color: var(--pop-ink) !important;
+            box-shadow: 4px 4px 0 #ff2e88;
+        }
+
+        @media (max-width: 640px) {
+            .feature-chips button {
+                font-size: 10.5px;
+                min-height: 42px;
+                padding: 9px 5px;
+                gap: 5px;
+            }
+
+            .feature-chips button .ic {
+                width: 14px;
+                height: 14px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -3580,6 +3925,10 @@
             <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
             <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8M11 8.5v5M8.5 11h5"/></symbol>
             <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5" stroke-linecap="round"/></symbol>
+            <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/><path d="M3 19h18"/></symbol>
+            <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8h13v-8M12 8v12M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></symbol>
+            <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.8-4M8.3 13.2l6.8 4"/></symbol>
             <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
             <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
         </defs>
@@ -3676,9 +4025,9 @@
         </div>
         <p class="hint" id="hintText">Hanya untuk konten publik. Hasil berupa link media, bukan file yang otomatis tersimpan.</p>
         <div class="feature-chips" id="featureChips">
-            <span id="chip1">Tanpa login</span>
-            <span id="chip2">Kualitas asli</span>
-            <span id="chip3">Gratis</span>
+            <button type="button" id="chip1" aria-pressed="false">Tanpa login</button>
+            <button type="button" id="chip2">Kualitas asli</button>
+            <button type="button" id="chip3">Gratis</button>
         </div>
 
         <div class="shortcut-hint">
@@ -3744,6 +4093,16 @@
     </div>
 
     <!-- Toast container -->
+    <div class="sheet-overlay" id="sheetOverlay" role="dialog" aria-modal="true">
+        <div class="sheet">
+            <div class="sheet-head">
+                <h2 id="sheetTitle"></h2>
+                <button class="sheet-close" id="sheetClose" aria-label="Tutup">✕</button>
+            </div>
+            <div id="sheetBody"></div>
+        </div>
+    </div>
+
     <div class="toast-container" id="toastContainer"></div>
 
     <script>
@@ -3892,9 +4251,7 @@
         function updateUIStrings() {
             document.getElementById('modePill').innerHTML = icon('bolt') + ' ' + t('modeFoto');
             document.getElementById('mainTitle').innerHTML = t('titleHtml');
-            document.getElementById('chip1').textContent = t('chip1');
-            document.getElementById('chip2').textContent = t('chip2');
-            document.getElementById('chip3').textContent = t('chip3');
+            if (typeof updateChips === 'function') updateChips();
             document.getElementById('subText').textContent = t('sub');
             document.getElementById('btnText').textContent = t('btnAmbil');
             document.getElementById('hintText').textContent = t('hint');
@@ -4073,6 +4430,7 @@
         }
 
         function addHistory(link, caption, mediaCount) {
+            if (localStorage.getItem('ig-private-mode') === 'on') return;
             const entry = {
                 link,
                 caption: caption || 'Tanpa keterangan',
@@ -4700,24 +5058,34 @@
             body.className = 'card-body';
             body.style.flexWrap = 'wrap';
 
-            (data.video_options || []).forEach(opt => {
-                const dlBtn = document.createElement('a');
-                dlBtn.className = 'dl-btn';
-                dlBtn.href = opt.url;
-                dlBtn.target = '_blank';
-                dlBtn.rel = 'noopener';
-                dlBtn.innerHTML = icon('download') + `<span class="dl-text">${opt.quality} (${opt.ext})</span>`;
-                body.appendChild(dlBtn);
-            });
+            const pref = localStorage.getItem('ig-quality-pref') || 'asli';
+            const qualityNum = (q) => parseInt(String(q).replace(/[^0-9]/g, ''), 10) || 0;
+            const videoOptions = [...(data.video_options || [])].sort((a, b) =>
+                pref === 'hemat' ? qualityNum(a.quality) - qualityNum(b.quality)
+                                 : qualityNum(b.quality) - qualityNum(a.quality));
 
-            if (data.audio_option) {
+            const makeYtBtn = (href, html, recommended) => {
                 const dlBtn = document.createElement('a');
-                dlBtn.className = 'dl-btn';
-                dlBtn.href = data.audio_option.url;
+                dlBtn.className = 'dl-btn' + (recommended ? ' recommended' : '');
+                dlBtn.href = href;
                 dlBtn.target = '_blank';
                 dlBtn.rel = 'noopener';
-                dlBtn.innerHTML = icon('music') + `<span class="dl-text">Audio (${data.audio_option.ext})</span>`;
-                body.appendChild(dlBtn);
+                dlBtn.innerHTML = html;
+                return dlBtn;
+            };
+
+            if (pref === 'audio' && data.audio_option) {
+                body.appendChild(makeYtBtn(data.audio_option.url,
+                    icon('music') + `<span class="dl-text">Audio (${data.audio_option.ext})</span>`, true));
+            }
+            videoOptions.forEach((opt, i) => {
+                body.appendChild(makeYtBtn(opt.url,
+                    icon('download') + `<span class="dl-text">${opt.quality} (${opt.ext})</span>`,
+                    pref !== 'audio' && i === 0));
+            });
+            if (pref !== 'audio' && data.audio_option) {
+                body.appendChild(makeYtBtn(data.audio_option.url,
+                    icon('music') + `<span class="dl-text">Audio (${data.audio_option.ext})</span>`, false));
             }
 
             card.appendChild(body);
@@ -4756,6 +5124,175 @@
 
 
         // Saklar Neon Pop: default Seimbang, geser untuk Ngegas.
+
+        // ============================================================
+        //  CHIP BERFUNGSI: Privasi, Kualitas, Gratis (+ panel info)
+        // ============================================================
+        let privateMode = localStorage.getItem('ig-private-mode') === 'on';
+        let qualityPref = localStorage.getItem('ig-quality-pref') || 'asli';
+        if (!['asli', 'hemat', 'audio'].includes(qualityPref)) qualityPref = 'asli';
+
+        function qualityLabel() {
+            if (qualityPref === 'hemat') return currentLang === 'id' ? 'Hemat Data' : 'Data Saver';
+            if (qualityPref === 'audio') return currentLang === 'id' ? 'Audio Saja' : 'Audio Only';
+            return t('chip2');
+        }
+
+        function updateChips() {
+            const chip1 = document.getElementById('chip1');
+            const chip2 = document.getElementById('chip2');
+            const chip3 = document.getElementById('chip3');
+            if (!chip1 || !chip2 || !chip3) return;
+            chip1.innerHTML = icon('shield') + '<span>' + t('chip1') + '</span>';
+            chip1.classList.toggle('chip-on', privateMode);
+            chip1.setAttribute('aria-pressed', String(privateMode));
+            chip2.innerHTML = icon('gauge') + '<span>' + qualityLabel() + '</span>';
+            chip2.classList.toggle('chip-on', qualityPref !== 'asli');
+            chip3.innerHTML = icon('gift') + '<span>' + t('chip3') + '</span>';
+        }
+
+        const sheetOverlay = document.getElementById('sheetOverlay');
+        const sheetTitle = document.getElementById('sheetTitle');
+        const sheetBody = document.getElementById('sheetBody');
+
+        function openSheet(titleHtml, bodyHtml) {
+            sheetTitle.innerHTML = titleHtml;
+            sheetBody.innerHTML = bodyHtml;
+            sheetOverlay.classList.add('show');
+            if (soundEnabled) playSound('click');
+        }
+
+        function closeSheet() {
+            sheetOverlay.classList.remove('show');
+        }
+
+        document.getElementById('sheetClose').addEventListener('click', closeSheet);
+        sheetOverlay.addEventListener('click', (e) => {
+            if (e.target === sheetOverlay) closeSheet();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSheet();
+        });
+
+        function openPrivacySheet() {
+            const id = currentLang === 'id';
+            openSheet(icon('shield') + (id ? 'Tanpa Login & Privasi' : 'No Login & Privacy'), `
+                <p>${id
+                    ? 'Kamu tidak perlu login Instagram, WhatsApp, atau YouTube untuk memakai situs ini. Cukup tempel link konten publik.'
+                    : 'You never need to log in to Instagram, WhatsApp, or YouTube to use this site. Just paste a public link.'}</p>
+                <ul class="sheet-list">
+                    <li>${icon('check')}<span>${id ? 'Tidak ada kata sandi yang diminta, jadi akunmu aman.' : 'No password is ever asked for, so your account stays safe.'}</span></li>
+                    <li>${icon('check')}<span>${id ? 'Status WA dibaca langsung dari HP-mu dan tidak diunggah ke server.' : 'WA statuses are read directly on your phone and never uploaded.'}</span></li>
+                    <li>${icon('check')}<span>${id ? 'Riwayat hanya tersimpan di browser ini, bukan di server.' : 'History is stored only in this browser, not on a server.'}</span></li>
+                </ul>
+                <div class="sheet-row">
+                    <div>
+                        <b>${id ? 'Jangan simpan riwayat' : 'Do not save history'}</b>
+                        <small>${id ? 'Kalau aktif, link yang kamu ambil tidak masuk riwayat.' : 'When on, links you fetch are not added to history.'}</small>
+                    </div>
+                    <button class="mini-switch" id="privateSwitch" role="switch" aria-checked="${privateMode}" aria-label="${id ? 'Jangan simpan riwayat' : 'Do not save history'}"></button>
+                </div>
+                <div class="sheet-actions">
+                    <button class="sheet-btn" id="clearHistoryNow">${icon('trash')} ${id ? 'Hapus riwayat sekarang' : 'Clear history now'}</button>
+                </div>`);
+            document.getElementById('privateSwitch').addEventListener('click', function () {
+                privateMode = !privateMode;
+                localStorage.setItem('ig-private-mode', privateMode ? 'on' : 'off');
+                this.setAttribute('aria-checked', String(privateMode));
+                updateChips();
+                showToast(privateMode
+                    ? (id ? 'Mode privasi aktif, riwayat tidak disimpan' : 'Privacy mode on, history will not be saved')
+                    : (id ? 'Mode privasi mati, riwayat disimpan lagi' : 'Privacy mode off, history will be saved'));
+                if (soundEnabled) playSound('success');
+            });
+            document.getElementById('clearHistoryNow').addEventListener('click', () => {
+                historyData = [];
+                saveHistory();
+                showToast(id ? 'Riwayat sudah dihapus' : 'History cleared');
+                if (soundEnabled) playSound('success');
+            });
+        }
+
+        function openQualitySheet() {
+            const id = currentLang === 'id';
+            const options = [
+                { key: 'asli', icon: 'gauge', title: id ? 'Kualitas Asli' : 'Original Quality', desc: id ? 'Resolusi tertinggi yang tersedia. Paling jernih, ukuran paling besar.' : 'Highest available resolution. Sharpest, largest file.' },
+                { key: 'hemat', icon: 'bolt', title: id ? 'Hemat Data' : 'Data Saver', desc: id ? 'Pilihan terkecil didahulukan di hasil YouTube, cocok buat kuota tipis.' : 'Smallest option first in YouTube results, great for limited data.' },
+                { key: 'audio', icon: 'music', title: id ? 'Audio Saja' : 'Audio Only', desc: id ? 'Tombol audio didahulukan di hasil YouTube, buat yang cuma mau suaranya.' : 'Audio button first in YouTube results, when you only want the sound.' }
+            ];
+            openSheet(icon('gauge') + (id ? 'Pilihan Kualitas' : 'Quality Choice'), `
+                <p>${id
+                    ? 'Pilihan ini tersimpan dan mengatur urutan serta sorotan tombol unduh, terutama di hasil YouTube yang punya banyak pilihan resolusi.'
+                    : 'This choice is saved and controls the order and highlight of download buttons, especially in YouTube results with many resolutions.'}</p>
+                <div class="quality-options">
+                    ${options.map(o => `
+                        <button class="quality-option ${qualityPref === o.key ? 'selected' : ''}" data-quality="${o.key}">
+                            ${icon(o.icon)}
+                            <span><b>${o.title}</b><small>${o.desc}</small></span>
+                        </button>`).join('')}
+                </div>
+                <p>${id
+                    ? 'Untuk Instagram dan status WA, media selalu diambil dalam kualitas aslinya karena hanya ada satu versi file.'
+                    : 'For Instagram and WA statuses, media is always fetched in original quality because only one file version exists.'}</p>`);
+            sheetBody.querySelectorAll('[data-quality]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    qualityPref = btn.dataset.quality;
+                    localStorage.setItem('ig-quality-pref', qualityPref);
+                    sheetBody.querySelectorAll('[data-quality]').forEach(b =>
+                        b.classList.toggle('selected', b.dataset.quality === qualityPref));
+                    updateChips();
+                    showToast((id ? 'Kualitas: ' : 'Quality: ') + qualityLabel());
+                    if (soundEnabled) playSound('success');
+                });
+            });
+        }
+
+        function openFreeSheet() {
+            const id = currentLang === 'id';
+            openSheet(icon('gift') + (id ? 'Gratis, Tanpa Iklan' : 'Free, No Ads'), `
+                <p>${id
+                    ? 'Semua fitur di situs ini gratis dipakai dan tidak ada iklan yang mengganggu. Tidak ada biaya tersembunyi dan tidak ada batas unduhan dari kami.'
+                    : 'Every feature here is free to use with no annoying ads. No hidden fees and no download limits from us.'}</p>
+                <ul class="sheet-list">
+                    <li>${icon('check')}<span>${id ? 'Foto, reels, story, carousel, status WA, dan YouTube.' : 'Photos, reels, stories, carousels, WA statuses, and YouTube.'}</span></li>
+                    <li>${icon('check')}<span>${id ? 'Tanpa login dan tanpa memasang aplikasi.' : 'No login and no app to install.'}</span></li>
+                    <li>${icon('check')}<span>${id ? 'Kalau terbantu, cara terbaik mendukungnya adalah membagikan ke teman.' : 'If it helped you, the best support is sharing it with a friend.'}</span></li>
+                </ul>
+                <div class="sheet-actions">
+                    <button class="sheet-btn primary" id="shareSiteBtn">${icon('share')} ${id ? 'Bagikan ke teman' : 'Share with a friend'}</button>
+                    <button class="sheet-btn" id="copySiteBtn">${icon('copy')} ${id ? 'Salin link situs' : 'Copy site link'}</button>
+                </div>`);
+            document.getElementById('shareSiteBtn').addEventListener('click', async () => {
+                const shareData = {
+                    title: 'IG Downriss',
+                    text: id ? 'Unduh foto/video IG, status WA, dan YouTube tanpa login.' : 'Download IG photos/videos, WA statuses, and YouTube without logging in.',
+                    url: location.href
+                };
+                if (navigator.share) {
+                    try { await navigator.share(shareData); } catch (_) {}
+                } else {
+                    await copySiteLink();
+                }
+            });
+            document.getElementById('copySiteBtn').addEventListener('click', copySiteLink);
+        }
+
+        async function copySiteLink() {
+            const id = currentLang === 'id';
+            try {
+                await navigator.clipboard.writeText(location.href);
+                showToast(id ? 'Link situs tersalin' : 'Site link copied');
+            } catch (_) {
+                showToast(id ? 'Gagal menyalin link' : 'Failed to copy link', 'error');
+            }
+            if (soundEnabled) playSound('success');
+        }
+
+        document.getElementById('chip1').addEventListener('click', openPrivacySheet);
+        document.getElementById('chip2').addEventListener('click', openQualitySheet);
+        document.getElementById('chip3').addEventListener('click', openFreeSheet);
+        updateChips();
+
         const popSwitch = document.getElementById('popSwitch');
         const popIcon = document.getElementById('popIcon');
 
