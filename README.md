@@ -1,10 +1,11 @@
 # Ig-wadownloader
 
-Website downloader serbaguna (Instagram & YouTube) dengan tampilan modern dan mode interaktif (hacker/game mode).
+Website downloader serbaguna (Instagram, YouTube & WhatsApp Status) dengan tampilan modern dan mode interaktif (hacker/game mode).
 
 ## 🚀 Fitur Utama
 - **Instagram Downloader**: Mengunduh foto, video, Reels, dan Stories menggunakan RapidAPI proxy backend dengan dukungan **Multi API Key / Failover Otomatis** (`api/ig-proxy.js`).
 - **YouTube Scraper**: Mengunduh video dan audio YouTube menggunakan `yt-dlp` (`api/yt-scrape.py`).
+- **WhatsApp Status Downloader**: Mengambil foto/video status yang sudah pernah ditonton dari folder `.Statuses` (`Android/media/com.whatsapp/WhatsApp/Media/.Statuses`) langsung di browser, tanpa unggah ke server. Di Chrome/Edge desktop izin folder tersimpan (IndexedDB) sehingga status ter-load otomatis; di HP Android/iOS browser tidak mendukung penyimpanan izin folder, jadi folder/file dipilih manual tiap kali (ada tombol **Pilih file status manual** kalau folder `.Statuses` tidak muncul di file picker).
 - **Antarmuka Responsif & Kustom**: Dilengkapi tema kustom dan mode interaktif.
 
 ---

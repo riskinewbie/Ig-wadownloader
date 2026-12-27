@@ -837,7 +837,7 @@
             z-index: 1;
         }
 
-        /* ===== WA STATUS PANEL (PLACEHOLDER) ===== */
+        /* ===== WA STATUS PANEL ===== */
         .wa-panel {
             max-width: 520px;
             margin: 0 auto;
@@ -1941,7 +1941,7 @@
     <!-- WA STATUS PANEL -->
     <div class="wa-panel" id="waPanel">
         <h1 id="waTitle">WA Status Downloader</h1>
-        <p class="sub">Status yang udah pernah kamu tonton bakal otomatis muncul di sini tiap buka tab ini.</p>
+        <p class="sub">Ambil foto/video status yang udah pernah kamu tonton, langsung dari folder .Statuses di HP kamu. File-nya tidak diunggah ke mana pun.</p>
 
         <div class="wa-toolbar" id="waToolbar">
             <span>📂 Folder terhubung</span>
@@ -1957,6 +1957,9 @@
             <p id="waCardDesc" style="text-align:left; margin-top:10px;"></p>
             <button class="primary" id="waActionBtn" style="margin-top:16px;">📂 Pilih Folder Status WhatsApp</button>
             <input type="file" id="waFolderInput" webkitdirectory directory multiple hidden />
+            <button id="waManualBtn" style="display:block;margin:10px auto 0;padding:11px 18px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;">🖼️ Pilih file status manual</button>
+            <input type="file" id="waFileInput" accept="image/*,video/*" multiple hidden />
+            <p class="hint" style="margin-top:10px;">Folder .Statuses tidak muncul di pilihan? Pakai tombol manual, lalu pilih foto/video statusnya langsung.</p>
         </div>
 
         <p class="error" id="waErrorBox" style="display:none;"></p>
@@ -2472,16 +2475,24 @@
         document.querySelectorAll('.mode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const newMode = btn.dataset.mode;
-                if (newMode === currentMode) return;
-                currentMode = newMode;
-                document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
-                modePill.textContent = currentMode === 'foto' ? t('modeFoto') : t('modeVideo');
-                updatePlaceholder();
+                // Selalu kembali ke panel IG, termasuk kalau mode-nya sama
+                // (sebelumnya panel WA/YouTube tetap tampil dan IG tetap sembunyi).
+                waPanel.classList.remove('show');
+                ytPanel.classList.remove('show');
+                igWrap.style.display = '';
+                waStatusBtn.classList.remove('active');
+                ytStatusBtn.classList.remove('active');
+                if (newMode !== currentMode) {
+                    currentMode = newMode;
+                    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+                    modePill.textContent = currentMode === 'foto' ? t('modeFoto') : t('modeVideo');
+                    updatePlaceholder();
+                    if (lastFullList.length > 0) {
+                        renderFilteredResults(lastFullList, lastCaption);
+                    }
+                }
                 navMenu.classList.remove('open');
                 burgerBtn.classList.remove('open');
-                if (lastFullList.length > 0) {
-                    renderFilteredResults(lastFullList, lastCaption);
-                }
                 if (soundEnabled) playSound('click');
             });
         });
@@ -2506,10 +2517,27 @@
         const waCardDesc = document.getElementById('waCardDesc');
         const waRefreshBtn = document.getElementById('waRefreshBtn');
         const waChangeFolderBtn = document.getElementById('waChangeFolderBtn');
+        const waManualBtn = document.getElementById('waManualBtn');
+        const waFileInput = document.getElementById('waFileInput');
 
+        // showDirectoryPicker (simpan izin folder + auto-load) hanya ada di
+        // Chrome/Edge desktop. Di HP Android/iOS selalu jatuh ke mode manual.
         const supportsFSAccess = 'showDirectoryPicker' in window;
         let waMode = 'none';
-        let waInitialized = false;
+        let waObjectUrls = [];
+
+        const WA_MEDIA_RE = /\.(jpe?g|png|webp|gif|mp4|mov|webm|3gp)$/i;
+        function waIsMediaFile(name) {
+            return name.toLowerCase() !== '.nomedia' && WA_MEDIA_RE.test(name);
+        }
+        function waSortNewest(files) {
+            return [...files].sort((a, b) => (b.lastModified || 0) - (a.lastModified || 0));
+        }
+        function waClearResults() {
+            waObjectUrls.forEach(url => URL.revokeObjectURL(url));
+            waObjectUrls = [];
+            waResults.innerHTML = '';
+        }
 
         // -- IndexedDB kecil buat nyimpen izin akses folder --
         function idbOpen() {
@@ -2563,7 +2591,7 @@
                     <code style="display:block; margin:6px 0; padding:8px; background:var(--bg); border-radius:8px; font-size:11px; word-break:break-all;">Android/media/com.whatsapp/WhatsApp/Media/.Statuses</code>
                     (HP lama: <code style="font-size:11px;">WhatsApp/Media/.Statuses</code>)<br><br>
                     3. Kalau foldernya tidak kelihatan, aktifkan dulu "Tampilkan file tersembunyi" di file manager HP.<br><br>
-                    Setelah dipilih sekali, status baru bakal <b>otomatis muncul</b> tiap kamu buka tab ini — nggak perlu pilih folder lagi.`;
+                    Di Chrome/Edge <b>desktop</b>, setelah dipilih sekali status baru bakal otomatis muncul tiap kamu buka tab ini. Di <b>HP</b> folder/file-nya perlu dipilih manual tiap kali — itu batasan browser HP, bukan error.`;
                 waActionBtn.textContent = '📂 Pilih Folder Status WhatsApp';
                 waIntroCard.style.display = '';
                 waToolbar.style.display = 'none';
@@ -2574,14 +2602,20 @@
                 waIntroCard.style.display = '';
                 waToolbar.style.display = 'none';
             } else if (mode === 'unsupported') {
-                waCardTitle.textContent = 'Browser Tidak Mendukung Auto-load';
-                waCardDesc.innerHTML = 'Browser ini belum bisa nyimpen izin folder, jadi kamu perlu pilih foldernya manual tiap kali buka tab ini.';
+                waCardTitle.textContent = 'Mode Manual di Perangkat Ini';
+                waCardDesc.innerHTML = `Browser di HP ini tidak bisa menyimpan izin folder (auto-load hanya ada di Chrome/Edge desktop), jadi statusnya dipilih manual tiap kali.<br><br>
+                    1. Buka minimal satu status kontak dulu di WhatsApp.<br><br>
+                    2. Klik <b>Pilih Folder Status WhatsApp</b>, lalu arahkan ke folder ini:<br>
+                    <code style="display:block; margin:6px 0; padding:8px; background:var(--bg); border-radius:8px; font-size:11px; word-break:break-all;">Android/media/com.whatsapp/WhatsApp/Media/.Statuses</code>
+                    (HP lama: <code style="font-size:11px;">WhatsApp/Media/.Statuses</code>)<br><br>
+                    3. Kalau foldernya tidak kelihatan/bisa dipilih — ini sering terjadi di Android karena foldernya tersembunyi — aktifkan \"Tampilkan file tersembunyi\" di file manager, atau pakai tombol <b>Pilih file status manual</b> di bawah dan pilih foto/video statusnya langsung.`;
                 waActionBtn.textContent = '📂 Pilih Folder Status WhatsApp';
                 waIntroCard.style.display = '';
                 waToolbar.style.display = 'none';
             } else if (mode === 'loading') {
                 waIntroCard.style.display = 'none';
                 waToolbar.style.display = 'none';
+                waClearResults();
                 waResults.innerHTML = '<p class="hint">Memuat status...</p>';
             } else if (mode === 'loaded') {
                 waIntroCard.style.display = 'none';
@@ -2595,9 +2629,7 @@
             try {
                 for await (const [name, entry] of handle.entries()) {
                     if (entry.kind !== 'file') continue;
-                    const lower = name.toLowerCase();
-                    if (lower.startsWith('.')) continue;
-                    if (!/\.(jpg|jpeg|png|webp|mp4)$/.test(lower)) continue;
+                    if (!waIsMediaFile(name)) continue;
                     mediaFiles.push(await entry.getFile());
                 }
             } catch (err) {
@@ -2606,7 +2638,7 @@
                 return;
             }
             waRenderIntroState('loaded');
-            waResults.innerHTML = '';
+            waClearResults();
             if (mediaFiles.length === 0) {
                 waShowError('Belum ada status tersimpan. Buka dulu status kontak di WhatsApp, lalu klik Refresh.');
                 return;
@@ -2629,11 +2661,17 @@
                 waRenderIntroState('none');
                 return;
             }
-            const perm = await handle.queryPermission({ mode: 'read' });
-            if (perm === 'granted') {
-                await waLoadFromHandle(handle);
-            } else {
-                waRenderIntroState('needPermission');
+            try {
+                const perm = await handle.queryPermission({ mode: 'read' });
+                if (perm === 'granted') {
+                    await waLoadFromHandle(handle);
+                } else {
+                    waRenderIntroState('needPermission');
+                }
+            } catch (e) {
+                // Handle lama sudah tidak valid (folder dipindah/dihapus, dsb.)
+                try { await idbDelete('dirHandle'); } catch (err) {}
+                waRenderIntroState('none');
             }
         }
 
@@ -2686,27 +2724,39 @@
             }
         });
 
-        waFolderInput.addEventListener('change', () => {
-            const files = Array.from(waFolderInput.files || []);
-            const mediaFiles = files.filter(f => {
-                const name = f.name.toLowerCase();
-                if (name.startsWith('.')) return false;
-                return /\.(jpg|jpeg|png|webp|mp4)$/.test(name);
-            });
+        function waHandlePickedFiles(fileList) {
+            const mediaFiles = Array.from(fileList || []).filter(f => waIsMediaFile(f.name));
             waRenderIntroState('loaded');
-            waResults.innerHTML = '';
+            waClearResults();
             if (mediaFiles.length === 0) {
-                waShowError('Tidak ada foto/video status ditemukan. Pastikan folder yang dipilih benar dan sudah pernah buka status di WhatsApp.');
+                waShowError('Tidak ada foto/video status ditemukan. Pastikan folder/file yang dipilih benar dan sudah pernah buka status di WhatsApp.');
                 return;
             }
             renderWaResults(mediaFiles);
             if (soundEnabled) playSound('success');
+        }
+
+        waFolderInput.addEventListener('change', () => {
+            waHandlePickedFiles(waFolderInput.files);
+            waFolderInput.value = '';
+        });
+
+        waManualBtn.addEventListener('click', () => waFileInput.click());
+        waFileInput.addEventListener('change', () => {
+            waHandlePickedFiles(waFileInput.files);
+            waFileInput.value = '';
         });
 
         waRefreshBtn.addEventListener('click', async () => {
             if (supportsFSAccess) {
-                const handle = await idbGet('dirHandle');
+                let handle = null;
+                try { handle = await idbGet('dirHandle'); } catch (e) {}
                 if (handle) { await waLoadFromHandle(handle); return; }
+                // Belum ada folder tersimpan: balik ke setup biar pilihannya
+                // lewat showDirectoryPicker dan tersimpan untuk auto-load.
+                waClearResults();
+                waRenderIntroState('none');
+                return;
             }
             waFolderInput.click();
         });
@@ -2715,14 +2765,16 @@
             if (supportsFSAccess) {
                 try { await idbDelete('dirHandle'); } catch (e) {}
             }
-            waResults.innerHTML = '';
-            waRenderIntroState('none');
+            waClearResults();
+            waRenderIntroState(supportsFSAccess ? 'none' : 'unsupported');
         });
 
         function renderWaResults(mediaFiles) {
-            mediaFiles.forEach((file, i) => {
+            waClearResults();
+            waSortNewest(mediaFiles).forEach((file, i) => {
                 const objUrl = URL.createObjectURL(file);
-                const isVideo = /\.mp4$/i.test(file.name);
+                waObjectUrls.push(objUrl);
+                const isVideo = /\.(mp4|mov|webm|3gp)$/i.test(file.name);
 
                 const card = document.createElement('div');
                 card.className = 'card';
@@ -2735,16 +2787,24 @@
                 if (isVideo) {
                     mediaEl.muted = true;
                     mediaEl.setAttribute('playsinline', '');
+                    mediaEl.preload = 'metadata';
                     mediaEl.controls = true;
+                } else {
+                    mediaEl.loading = 'lazy';
+                    mediaEl.alt = file.name;
                 }
                 wrapper.appendChild(mediaEl);
                 card.appendChild(wrapper);
 
                 const infoDiv = document.createElement('div');
                 infoDiv.className = 'media-info';
+                const dateStr = file.lastModified
+                    ? new Date(file.lastModified).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+                    : '-';
                 infoDiv.innerHTML = `
-                    <span><span class="label">Ukuran</span> <span class="value">${formatFileSize(file.size)}</span></span>
+                    <span><span class="label">Ukuran</span> <span class="value">${formatFileSize(file.size) || '-'}</span></span>
                     <span><span class="label">Tipe</span> <span class="value">${isVideo ? 'Video' : 'Foto'}</span></span>
+                    <span><span class="label">Tanggal</span> <span class="value">${dateStr}</span></span>
                 `;
                 card.appendChild(infoDiv);
 
