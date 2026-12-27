@@ -3184,52 +3184,630 @@
                 font-size: clamp(40px, 12.5vw, 56px);
             }
         }
+
+        /* ============================================================
+           NAVBAR BARU: saklar Seimbang/Ngegas selalu terlihat,
+           menu burger untuk bahasa/suara/volume/game.
+           Mode Dark/Hacker sudah dihapus.
+           ============================================================ */
+        .navbar {
+            gap: 10px;
+        }
+
+        .nav-right {
+            gap: 6px;
+        }
+
+        .pop-toggle {
+            border-left: none;
+            padding: 0 2px;
+        }
+
+        .history-btn {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            min-height: 42px;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 0;
+        }
+
+        .history-btn::first-letter {
+            font-size: 18px;
+        }
+
+        .burger {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.06);
+            transition: background 0.3s var(--ease), transform 0.25s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .burger:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .burger.open {
+            background: var(--pop);
+            box-shadow: 3px 3px 0 #ff2e88;
+        }
+
+        .burger.open span {
+            background: var(--pop-ink);
+        }
+
+        /* Panel menu dari tombol burger */
+        .menu-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 300;
+            width: min(320px, calc(100vw - 24px));
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 20px;
+            background: rgba(22, 18, 38, 0.96);
+            backdrop-filter: blur(20px) saturate(1.5);
+            -webkit-backdrop-filter: blur(20px) saturate(1.5);
+            box-shadow: 6px 6px 0 rgba(255, 46, 136, 0.75), 0 26px 60px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(-10px) scale(0.97);
+            transform-origin: top right;
+            pointer-events: none;
+            transition: opacity 0.32s var(--ease), transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+
+        .menu-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .menu-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 52px;
+            padding: 8px 10px;
+            border-radius: 14px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .menu-row + .menu-row {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .menu-row .navbar-extras {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-row .navbar-extras button {
+            min-height: 40px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .menu-row .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+        }
+
+        .menu-row .volume-control input[type="range"] {
+            width: 120px;
+            accent-color: #ff2e88;
+        }
+
+        .menu-action {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 8px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 850;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+        }
+
+        .menu-action:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .menu-action:active {
+            transform: scale(0.98);
+        }
+
+        /* Tab mode: 4 tab selalu terlihat, tidak perlu geser */
+        .nav-menu {
+            overflow: visible;
+        }
+
+        .nav-menu button {
+            flex: 1 1 0;
+            min-width: 0;
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        html[data-pop="ngegas"] .menu-panel {
+            border: 2px solid #fff;
+            box-shadow: 6px 6px 0 var(--pop), 0 26px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        html[data-pop="ngegas"] .burger,
+        html[data-pop="ngegas"] .history-btn {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 3px 3px 0 #7c3aed;
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding-left: 12px;
+            }
+
+            .pop-label {
+                font-size: 11px;
+            }
+
+            .pop-switch {
+                width: 54px;
+                height: 30px;
+            }
+
+            .pop-switch .pop-thumb {
+                width: 22px;
+                height: 22px;
+            }
+
+            html[data-pop="ngegas"] .pop-switch .pop-thumb {
+                transform: translateX(24px) rotate(360deg) scale(1.1);
+            }
+
+            .nav-menu button {
+                font-size: 12px;
+                padding-left: 3px;
+                padding-right: 3px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .pop-label {
+                display: none;
+            }
+
+            .brand {
+                font-size: 14.5px;
+            }
+        }
+
+        /* ============================================================
+           LAYOUT SESUAI CONTOH: navbar lingkaran, 3 tab, hero kiri
+           ============================================================ */
+        .pop-round,
+        .burger {
+            display: grid !important;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+        }
+
+        .pop-round {
+            font-size: 19px;
+        }
+
+        .pop-round:hover,
+        .burger:hover {
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 3px 3px 0 rgba(247, 255, 60, 0.9);
+        }
+
+        .pop-round:active,
+        .burger:active {
+            transform: scale(0.92);
+        }
+
+        .pop-round .pop-icon {
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.34, 1.8, 0.64, 1);
+        }
+
+        html[data-pop="ngegas"] .pop-round {
+            background: linear-gradient(135deg, #ff2e88, #7c3aed);
+            border-color: #fff;
+            box-shadow: 3px 3px 0 var(--pop);
+        }
+
+        html[data-pop="ngegas"] .pop-round .pop-icon {
+            transform: rotate(360deg) scale(1.15);
+        }
+
+        .burger {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .burger span {
+            display: block;
+        }
+
+        /* Hero rata kiri seperti contoh */
+        .wrap,
+        .wa-panel {
+            text-align: left;
+        }
+
+        .mode-pill {
+            margin: 0 0 18px;
+        }
+
+        h1 {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .sub {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .input-row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .hint {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .shortcut-hint {
+            text-align: left;
+        }
+
+        .feature-chips {
+            justify-content: flex-start;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .feature-chips span {
+            flex: 1 1 0;
+            text-align: center;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        .status,
+        .error {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        /* Pilihan Foto/Video di dalam panel Instagram */
+        .mode-segment {
+            display: flex;
+            gap: 6px;
+            max-width: 380px;
+            margin: 0 0 16px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: heroIn 0.6s var(--ease) 0.18s both;
+        }
+
+        .mode-segment .mode-btn {
+            flex: 1;
+            min-height: 42px;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.35s var(--ease), color 0.35s var(--ease),
+                transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s var(--ease);
+        }
+
+        .mode-segment .mode-btn:hover {
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+
+        .mode-segment .mode-btn.active {
+            background: var(--pop);
+            color: var(--pop-ink);
+            box-shadow: 3px 3px 0 #ff2e88;
+            animation: tabPop 0.38s var(--ease);
+        }
+
+        html[data-pop="ngegas"] .mode-segment {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background: #151522;
+            box-shadow: 4px 4px 0 #7c3aed;
+        }
+
+        html[data-pop="ngegas"] .mode-segment .mode-btn.active {
+            background: #ff2e88;
+            color: #fff;
+            box-shadow: 3px 3px 0 var(--pop);
+        }
+
+        /* Riwayat di dalam panel menu */
+        .menu-history {
+            position: relative;
+        }
+
+        .menu-history .history-dropdown {
+            top: calc(100% + 6px);
+            right: 0;
+            left: 0;
+            width: auto;
+        }
+
+        @media (max-width: 640px) {
+            .pop-round,
+            .burger {
+                width: 44px;
+                height: 44px;
+            }
+
+            .nav-menu button {
+                font-size: 13px;
+            }
+
+            .mode-segment {
+                max-width: none;
+            }
+        }
+
+        /* ============================================================
+           IKON SVG (pengganti emoji di seluruh tampilan)
+           ============================================================ */
+        .ic {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            vertical-align: -3px;
+        }
+
+        .brand-logo {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f59e0b, #ff2e88 45%, #7c3aed);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 3px 3px 0 var(--pop);
+            color: #fff;
+            animation: dotPulse 3.2s ease-in-out infinite;
+        }
+
+        .brand-logo .ic {
+            width: 21px;
+            height: 21px;
+        }
+
+        .nav-menu button,
+        .mode-segment .mode-btn,
+        .menu-action,
+        .menu-row > span,
+        .wa-toolbar button,
+        .history-extra button,
+        .card .open-ig-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .menu-action,
+        .menu-row > span {
+            justify-content: flex-start;
+        }
+
+        .menu-action .ic,
+        .menu-row > span .ic {
+            color: var(--pop);
+        }
+
+        button.primary .ic,
+        .secondary-btn .ic {
+            width: 19px;
+            height: 19px;
+        }
+
+        .secondary-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .dl-btn::after {
+            content: none;
+        }
+
+        .dl-btn .ic {
+            width: 17px;
+            height: 17px;
+        }
+
+        .pop-round .pop-icon {
+            display: grid;
+            place-items: center;
+        }
+
+        .pop-round .ic {
+            width: 21px;
+            height: 21px;
+            color: var(--pop);
+        }
+
+        html[data-pop="ngegas"] .pop-round .ic {
+            color: #fff;
+        }
+
+        .wa-panel .wa-icon .ic {
+            width: 38px;
+            height: 38px;
+            color: #25d366;
+        }
+
+        .sound-icon {
+            display: grid;
+            place-items: center;
+        }
+
+        .sound-icon .ic {
+            width: 20px;
+            height: 20px;
+        }
+
+        .mode-pill .ic {
+            width: 14px;
+            height: 14px;
+            vertical-align: -2px;
+        }
+
+        .zoom-indicator .ic {
+            width: 13px;
+            height: 13px;
+            vertical-align: -2px;
+        }
     </style>
 </head>
 <body>
+    <!-- Sprite ikon SVG -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></symbol>
+            <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 1.8c.7 3.8-2.9 5.2-2.9 8a3.1 3.1 0 0 0 6.2 0c0-1.1-.5-2.1-1.1-3 2.9 1.9 4.7 4.9 4.7 8A7.5 7.5 0 1 1 4.5 14.8c0-5.2 5.4-7.4 8.1-13z"/></symbol>
+            <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></symbol>
+            <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.7-1.5 2.5-3.2 2.3C10.7 16.2 7.8 13.3 7.2 8.7 7 7 7.8 5.8 9.5 5.5l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></symbol>
+            <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></symbol>
+            <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></symbol>
+            <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12l1-4.5M12 7.5V12l3 2"/></symbol>
+            <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></symbol>
+            <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
+            <symbol id="i-volume-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10H4z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5m0-5-5 5"/></symbol>
+            <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+            <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.3-.6-3-1.5H9C8.3 16.4 7.2 17 6 17a4 4 0 0 1-4-4 5 5 0 0 1 5-5z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r="0.7" fill="currentColor"/><circle cx="18.5" cy="14" r="0.7" fill="currentColor"/></symbol>
+            <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/></symbol>
+            <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19.5h16"/></symbol>
+            <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M4 19.5h16"/></symbol>
+            <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5v8A2 2 0 0 1 19 19.5H5A2 2 0 0 1 3 17.5z"/></symbol>
+            <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4"/></symbol>
+            <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5"/></symbol>
+            <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8M11 8.5v5M8.5 11h5"/></symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        </defs>
+    </svg>
 
     <nav class="navbar">
-        <div class="brand"><span class="dot"></span>IG Downriss</div>
+        <div class="brand"><span class="brand-logo"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></span>IG Downriss</div>
         <div class="nav-right">
-            <div class="navbar-extras">
-                <!-- VOLUME CONTROL -->
-                <div class="volume-control">
-                    <input type="range" id="volumeSlider" min="0" max="200" value="100" />
-                    <span class="vol-label" id="volLabel">100%</span>
-                </div>
-                <button class="sound-btn" id="soundToggle" title="Toggle suara">
-                    <span class="sound-icon" id="soundIcon">🔊</span>
-                </button>
-                <button class="lang-btn" id="langToggle" title="Ganti bahasa">
-                    🌐 <span id="langLabel">ID</span>
-                </button>
-                <div class="lang-dropdown" id="langDropdown">
-                    <button data-lang="id" class="active-lang">🇮🇩 Indonesia</button>
-                    <button data-lang="en">🇬🇧 English</button>
-                </div>
-            </div>
-            <button class="history-btn" id="historyToggle" aria-label="Riwayat">
-                📋 Riwayat
+            <button class="pop-round" id="popSwitch" role="switch" aria-checked="false" aria-label="Ganti mode Neon Pop Seimbang atau Ngegas" title="Seimbang">
+                <span class="pop-icon" id="popIcon"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>
             </button>
-            <div class="history-dropdown" id="historyDropdown">
-                <div id="historyList"></div>
-                <div class="history-extra">
-                    <button id="exportHistory">💾 Ekspor</button>
-                    <button class="import-btn" id="importHistory">
-                        📂 Impor
-                        <input type="file" id="importFile" accept=".json" />
-                    </button>
-                </div>
-                <button class="history-clear" id="clearHistory">Hapus Semua Riwayat</button>
-            </div>
-            <button class="burger" id="burgerBtn" aria-label="Menu">
+            <button class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
+            <div class="menu-panel" id="menuPanel">
+                <div class="menu-row">
+                    <span><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> Bahasa</span>
+                    <div class="navbar-extras">
+                        <button class="lang-btn" id="langToggle" title="Ganti bahasa">
+                            <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> <span id="langLabel">ID</span>
+                        </button>
+                        <div class="lang-dropdown" id="langDropdown">
+                            <button data-lang="id" class="active-lang">Indonesia</button>
+                            <button data-lang="en">English</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-row">
+                    <span><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg> Suara</span>
+                    <div class="navbar-extras">
+                        <button class="sound-btn" id="soundToggle" title="Toggle suara">
+                            <span class="sound-icon" id="soundIcon"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="menu-row">
+                    <span><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg> Volume</span>
+                    <div class="volume-control">
+                        <input type="range" id="volumeSlider" min="0" max="200" value="100" />
+                        <span class="vol-label" id="volLabel">100%</span>
+                    </div>
+                </div>
+                <div class="menu-history">
+                    <button class="menu-action" id="historyToggle"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Riwayat</button>
+                    <div class="history-dropdown" id="historyDropdown">
+                        <div id="historyList"></div>
+                        <div class="history-extra">
+                            <button id="exportHistory"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Ekspor</button>
+                            <button class="import-btn" id="importHistory">
+                                <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Impor
+                                <input type="file" id="importFile" accept=".json" />
+                            </button>
+                        </div>
+                        <button class="history-clear" id="clearHistory"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Hapus Semua Riwayat</button>
+                    </div>
+                </div>
+                <button class="menu-action" id="gameModeBtn"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg> Mode Game</button>
+                <button class="menu-action" id="backToIg"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg> Kembali ke IG</button>
+            </div>
         </div>
     </nav>
 
     <!-- GAME BADGE -->
-    <div class="game-badge" id="gameBadge">⚡ MATRIX MODE ⚡</div>
+    <div class="game-badge" id="gameBadge">MATRIX MODE</div>
 
     <!-- LIGHTBOX OVERLAY -->
     <div class="lightbox-overlay" id="lightboxOverlay">
@@ -3240,28 +3818,20 @@
     </div>
 
     <div class="nav-menu" id="navMenu">
-        <button data-mode="foto" class="mode-btn active">📸 Foto IG</button>
-        <button data-mode="video" class="mode-btn">🎬 Video IG</button>
-        <button id="waStatusBtn">📱 WA Status</button>
-        <button id="ytStatusBtn">▶️ YouTube</button>
-        <button id="backToIg">↩ Kembali ke IG</button>
-        <button id="gameModeBtn" style="color:var(--accent);">🎮 Mode Game</button>
-        <div class="theme-toggle">
-            <span class="theme-label" id="themeLabel">Dark Mode</span>
-            <button class="switch" id="themeSwitch" aria-label="Ubah tema"></button>
-        </div>
-        <div class="pop-toggle">
-            <span class="pop-label" id="popLabel">⚡ Seimbang</span>
-            <button class="pop-switch" id="popSwitch" role="switch" aria-checked="false" aria-label="Ganti mode Neon Pop Seimbang atau Ngegas">
-                <span class="pop-thumb">⚡</span>
-            </button>
-        </div>
+        <button id="igTabBtn" class="active"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</button>
+        <button id="waStatusBtn"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> WA Status</button>
+        <button id="ytStatusBtn"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> YouTube</button>
     </div>
 
     <div class="wrap">
-        <span class="mode-pill" id="modePill">Mode: Foto</span>
+        <span class="mode-pill" id="modePill"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg> Cepat · Gratis · HD</span>
         <h1 id="mainTitle">Tempel link.<br>Ambil media. <mark>Gas!</mark></h1>
         <p class="sub" id="subText">Tempel link post, reel, story, atau carousel Instagram untuk mengambil link unduhannya.</p>
+
+        <div class="mode-segment">
+            <button data-mode="foto" class="mode-btn active"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Foto</button>
+            <button data-mode="video" class="mode-btn"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg> Video</button>
+        </div>
 
         <div class="input-row">
             <input type="text" id="urlInput" placeholder="https://www.instagram.com/p/..." autocomplete="off" />
@@ -3297,20 +3867,20 @@
         <p class="sub">Ambil foto/video status yang udah pernah kamu tonton, langsung dari folder .Statuses di HP kamu. File-nya tidak diunggah ke mana pun.</p>
 
         <div class="wa-toolbar" id="waToolbar">
-            <span>📂 Folder terhubung</span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Folder terhubung</span>
             <span>
-                <button id="waRefreshBtn">🔄 Refresh</button>
+                <button id="waRefreshBtn"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg> Refresh</button>
                 <button id="waChangeFolderBtn">Ganti folder</button>
             </span>
         </div>
 
         <div class="wa-card" id="waIntroCard">
-            <div class="wa-icon">📱</div>
+            <div class="wa-icon"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
             <h2 id="waCardTitle">Cara pakai</h2>
             <p id="waCardDesc" style="text-align:left; margin-top:10px;"></p>
-            <button class="primary" id="waActionBtn" style="margin-top:16px;">📂 Pilih Folder Status WhatsApp</button>
+            <button class="primary" id="waActionBtn" style="margin-top:16px;"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Pilih Folder Status WhatsApp</button>
             <input type="file" id="waFolderInput" webkitdirectory directory multiple hidden />
-            <button id="waManualBtn" class="secondary-btn">🖼️ Pilih file status manual</button>
+            <button id="waManualBtn" class="secondary-btn"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> Pilih file status manual</button>
             <input type="file" id="waFileInput" accept="image/*,video/*" multiple hidden />
             <p class="hint" style="margin-top:10px;">Folder .Statuses tidak muncul di pilihan? Pakai tombol manual, lalu pilih foto/video statusnya langsung.</p>
         </div>
@@ -3376,12 +3946,12 @@
         // ============================================================
         const i18n = {
             id: {
-                modeFoto: 'Mode: Foto',
-                modeVideo: 'Mode: Video',
+                modeFoto: 'Cepat · Gratis · HD',
+                modeVideo: 'Cepat · Gratis · HD',
                 titleHtml: 'Tempel link.<br>Ambil media. <mark>Gas!</mark>',
                 sub: 'Foto, reels, story, dan carousel Instagram — tempel link-nya, ambil medianya dalam hitungan detik.',
                 chip1: 'Tanpa login', chip2: 'Kualitas asli', chip3: 'Gratis',
-                btnAmbil: 'Ambil Media ↓',
+                btnAmbil: 'Ambil Media',
                 hint: 'Hanya untuk konten publik. Hasil berupa link media, bukan file yang otomatis tersimpan.',
                 statusLoading: 'Mengambil data...',
                 errorEmpty: 'Tempel link Instagram dulu ya.',
@@ -3390,48 +3960,46 @@
                 errorGeneric: 'Terjadi kesalahan saat mengambil data.',
                 errorNoMedia: 'Tidak ada media yang cocok dengan format yang dikenali.',
                 errorNoMediaType: 'Tidak ada media bertipe "{type}" di postingan ini.',
-                noMedia: '😕 Tidak ada media bertipe "{type}" di postingan ini.',
-                downloadSuccess: '✅ {filename} berhasil diunduh!',
-                downloadFailed: '❌ Gagal mengunduh: {error}',
+                noMedia: 'Tidak ada media bertipe "{type}" di postingan ini.',
+                downloadSuccess: '{filename} berhasil diunduh!',
+                downloadFailed: 'Gagal mengunduh: {error}',
                 unduh: 'Unduh',
-                bukaIg: '📸 Buka di IG',
+                bukaIg: 'Buka di IG',
                 media: 'Media',
                 story: 'Story',
-                resolusi: '📐 Resolusi',
-                ukuran: '📦 Ukuran',
-                durasi: '⏱️ Durasi',
+                resolusi: 'Resolusi',
+                ukuran: 'Ukuran',
+                durasi: 'Durasi',
                 tipe: 'Tipe',
-                foto: '🖼️ Foto',
-                video: '🎬 Video',
+                foto: 'Foto',
+                video: 'Video',
                 historyEmpty: 'Belum ada riwayat',
                 clearHistory: 'Hapus Semua Riwayat',
-                soundOn: '🔊 Suara Nyala',
-                soundOff: '🔇 Suara Mati',
-                gameModeOn: '🎮 Mode Game: ON',
-                gameModeOff: '🎮 Mode Game: OFF',
-                themeDark: 'Dark Mode',
-                themeHacker: 'Dark Neon Mode',
-                backToIg: '↩ Kembali ke IG',
-                ambilFoto: '📸 Foto IG',
-                ambilVideo: '🎬 Video IG',
-                zoom: '🔍 Zoom',
+                soundOn: 'Suara Nyala',
+                soundOff: 'Suara Mati',
+                gameModeOn: 'Mode Game: ON',
+                gameModeOff: 'Mode Game: OFF',
+                backToIg: 'Kembali ke IG',
+                ambilFoto: 'Foto',
+                ambilVideo: 'Video',
+                zoom: 'Zoom',
                 infoNotAvailable: '—',
-                exportHistory: '💾 Ekspor',
-                importHistory: '📂 Impor',
-                exportSuccess: '✅ Riwayat berhasil diekspor!',
-                importSuccess: '✅ Riwayat berhasil diimpor!',
-                importError: '❌ Gagal mengimpor riwayat',
+                exportHistory: 'Ekspor',
+                importHistory: 'Impor',
+                exportSuccess: 'Riwayat berhasil diekspor!',
+                importSuccess: 'Riwayat berhasil diimpor!',
+                importError: 'Gagal mengimpor riwayat',
                 lightboxClose: '✕',
-                copyLink: '📋 Salin Link',
-                copied: '✅ Tersalin!'
+                copyLink: 'Salin Link',
+                copied: 'Tersalin!'
             },
             en: {
-                modeFoto: 'Mode: Photo',
-                modeVideo: 'Mode: Video',
+                modeFoto: 'Fast · Free · HD',
+                modeVideo: 'Cepat · Gratis · HD',
                 titleHtml: 'Paste link.<br>Grab media. <mark>Go!</mark>',
                 sub: 'Instagram photos, reels, stories, and carousels — paste the link, grab the media in seconds.',
                 chip1: 'No login', chip2: 'Original quality', chip3: 'Free',
-                btnAmbil: 'Get Media ↓',
+                btnAmbil: 'Get Media',
                 hint: 'For public content only. Results are media links, not auto-saved files.',
                 statusLoading: 'Fetching data...',
                 errorEmpty: 'Please paste an Instagram link.',
@@ -3440,40 +4008,38 @@
                 errorGeneric: 'An error occurred while fetching data.',
                 errorNoMedia: 'No media found in the expected format.',
                 errorNoMediaType: 'No media of type "{type}" in this post.',
-                noMedia: '😕 No media of type "{type}" in this post.',
-                downloadSuccess: '✅ {filename} downloaded successfully!',
-                downloadFailed: '❌ Download failed: {error}',
+                noMedia: 'No media of type "{type}" in this post.',
+                downloadSuccess: '{filename} downloaded successfully!',
+                downloadFailed: 'Download failed: {error}',
                 unduh: 'Download',
-                bukaIg: '📸 Open in IG',
+                bukaIg: 'Open in IG',
                 media: 'Media',
                 story: 'Story',
-                resolusi: '📐 Resolution',
-                ukuran: '📦 Size',
-                durasi: '⏱️ Duration',
+                resolusi: 'Resolution',
+                ukuran: 'Size',
+                durasi: '⏱Duration',
                 tipe: 'Type',
-                foto: '🖼️ Photo',
-                video: '🎬 Video',
+                foto: 'Photo',
+                video: 'Video',
                 historyEmpty: 'No history yet',
                 clearHistory: 'Clear All History',
-                soundOn: '🔊 Sound On',
-                soundOff: '🔇 Sound Off',
-                gameModeOn: '🎮 Game Mode: ON',
-                gameModeOff: '🎮 Game Mode: OFF',
-                themeDark: 'Dark Mode',
-                themeHacker: 'Dark Neon Mode',
-                backToIg: '↩ Back to IG',
-                ambilFoto: '📸 IG Photo',
-                ambilVideo: '🎬 IG Video',
-                zoom: '🔍 Zoom',
+                soundOn: 'Sound On',
+                soundOff: 'Sound Off',
+                gameModeOn: 'Game Mode: ON',
+                gameModeOff: 'Game Mode: OFF',
+                backToIg: 'Back to IG',
+                ambilFoto: 'Photo',
+                ambilVideo: 'Video',
+                zoom: 'Zoom',
                 infoNotAvailable: '—',
-                exportHistory: '💾 Export',
-                importHistory: '📂 Import',
-                exportSuccess: '✅ History exported successfully!',
-                importSuccess: '✅ History imported successfully!',
-                importError: '❌ Failed to import history',
+                exportHistory: 'Export',
+                importHistory: 'Import',
+                exportSuccess: 'History exported successfully!',
+                importSuccess: 'History imported successfully!',
+                importError: 'Failed to import history',
                 lightboxClose: '✕',
-                copyLink: '📋 Copy Link',
-                copied: '✅ Copied!'
+                copyLink: 'Copy Link',
+                copied: 'Copied!'
             }
         };
 
@@ -3489,8 +4055,12 @@
             return str;
         }
 
+        function icon(name) {
+            return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+        }
+
         function updateUIStrings() {
-            document.getElementById('modePill').textContent = currentMode === 'foto' ? t('modeFoto') : t('modeVideo');
+            document.getElementById('modePill').innerHTML = icon('bolt') + ' ' + t('modeFoto');
             document.getElementById('mainTitle').innerHTML = t('titleHtml');
             document.getElementById('chip1').textContent = t('chip1');
             document.getElementById('chip2').textContent = t('chip2');
@@ -3500,21 +4070,19 @@
             document.getElementById('hintText').textContent = t('hint');
             document.getElementById('statusText').textContent = t('statusLoading');
             document.getElementById('langLabel').textContent = currentLang.toUpperCase();
-            document.querySelector('[data-mode="foto"]').textContent = t('ambilFoto');
-            document.querySelector('[data-mode="video"]').textContent = t('ambilVideo');
-            document.getElementById('backToIg').textContent = t('backToIg');
-            document.getElementById('themeLabel').textContent = document.documentElement.getAttribute('data-theme') === 'hacker' ?
-                t('themeHacker') : t('themeDark');
+            document.querySelector('[data-mode="foto"]').innerHTML = icon('camera') + ' ' + t('ambilFoto');
+            document.querySelector('[data-mode="video"]').innerHTML = icon('video') + ' ' + t('ambilVideo');
+            document.getElementById('backToIg').innerHTML = icon('external') + ' ' + t('backToIg');
             const soundOn = localStorage.getItem('ig-sound-enabled') !== 'false';
-            document.getElementById('soundIcon').textContent = soundOn ? '🔊' : '🔇';
+            document.getElementById('soundIcon').innerHTML = icon(soundOn ? 'volume' : 'volume-x');
             document.getElementById('soundIcon').title = soundOn ? t('soundOn') : t('soundOff');
-            document.querySelector('.history-clear').textContent = t('clearHistory');
-            document.querySelector('#exportHistory').textContent = t('exportHistory');
+            document.querySelector('.history-clear').innerHTML = icon('trash') + ' ' + t('clearHistory');
+            document.querySelector('#exportHistory').innerHTML = icon('upload') + ' ' + t('exportHistory');
             // Ganti teks tombol tanpa menghancurkan input file impor
             // di dalamnya, supaya event listener impor tidak ikut hilang.
             const importBtn = document.querySelector('#importHistory');
             const importInput = importBtn.querySelector('input');
-            importBtn.textContent = t('importHistory') + ' ';
+            importBtn.innerHTML = icon('download') + ' ' + t('importHistory') + ' ';
             if (importInput) importBtn.appendChild(importInput);
         }
 
@@ -3562,7 +4130,7 @@
         document.getElementById('soundToggle').addEventListener('click', () => {
             soundEnabled = !soundEnabled;
             localStorage.setItem('ig-sound-enabled', soundEnabled);
-            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundIcon').innerHTML = icon(soundEnabled ? 'volume' : 'volume-x');
             document.getElementById('soundIcon').title = soundEnabled ? t('soundOn') : t('soundOff');
             if (soundEnabled) playSound('success');
         });
@@ -3580,17 +4148,17 @@
             if (gameMode) {
                 badge.classList.add('show');
                 setTimeout(() => badge.classList.remove('show'), 2500);
-                document.getElementById('gameModeBtn').textContent = t('gameModeOn');
+                document.getElementById('gameModeBtn').innerHTML = icon('game') + ' ' + t('gameModeOn');
                 if (soundEnabled) playSound('success');
             } else {
-                document.getElementById('gameModeBtn').textContent = t('gameModeOff');
+                document.getElementById('gameModeBtn').innerHTML = icon('game') + ' ' + t('gameModeOff');
             }
         }
 
         document.getElementById('gameModeBtn').addEventListener('click', toggleGameMode);
         if (gameMode) {
             document.documentElement.setAttribute('data-game', 'on');
-            document.getElementById('gameModeBtn').textContent = '🎮 Mode Game: ON';
+            document.getElementById('gameModeBtn').innerHTML = icon('game') + ' Mode Game: ON';
         }
 
         // ============================================================
@@ -3640,8 +4208,6 @@
         const modePill = document.getElementById('modePill');
         const burgerBtn = document.getElementById('burgerBtn');
         const navMenu = document.getElementById('navMenu');
-        const themeSwitch = document.getElementById('themeSwitch');
-        const themeLabel = document.getElementById('themeLabel');
         const historyToggle = document.getElementById('historyToggle');
         const historyDropdown = document.getElementById('historyDropdown');
         const historyList = document.getElementById('historyList');
@@ -3669,9 +4235,9 @@
         function showToast(message, type = 'success', duration = 3000) {
             const toast = document.createElement('div');
             toast.className = 'toast';
-            const icon = type === 'success' ? '✅' : '❌';
+            const toastIcon = icon(type === 'success' ? 'check' : 'x');
             toast.innerHTML = `
-                <span class="toast-icon ${type}">${icon}</span>
+                <span class="toast-icon ${type}">${toastIcon}</span>
                 <span class="toast-message">${message}</span>
             `;
             toastContainer.appendChild(toast);
@@ -3829,9 +4395,43 @@
         // ============================================================
         //  10. BURGER & NAV
         // ============================================================
-        burgerBtn.addEventListener('click', () => {
-            burgerBtn.classList.toggle('open');
-            navMenu.classList.toggle('open');
+        const menuPanel = document.getElementById('menuPanel');
+
+        function closeMenuPanel() {
+            menuPanel.classList.remove('open');
+            burgerBtn.classList.remove('open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        burgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = !menuPanel.classList.contains('open');
+            menuPanel.classList.toggle('open', willOpen);
+            burgerBtn.classList.toggle('open', willOpen);
+            burgerBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (soundEnabled) playSound('click');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (menuPanel.classList.contains('open') && !menuPanel.contains(e.target)) {
+                closeMenuPanel();
+            }
+        });
+
+        menuPanel.querySelectorAll('.menu-action').forEach(btn => {
+            btn.addEventListener('click', closeMenuPanel);
+        });
+
+        const igTabBtn = document.getElementById('igTabBtn');
+
+        igTabBtn.addEventListener('click', () => {
+            waPanel.classList.remove('show');
+            ytPanel.classList.remove('show');
+            igWrap.style.display = '';
+            igTabBtn.classList.add('active');
+            waStatusBtn.classList.remove('active');
+            ytStatusBtn.classList.remove('active');
+            if (soundEnabled) playSound('click');
         });
 
         document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -3844,6 +4444,7 @@
                 igWrap.style.display = '';
                 waStatusBtn.classList.remove('active');
                 ytStatusBtn.classList.remove('active');
+                igTabBtn.classList.add('active');
                 if (newMode !== currentMode) {
                     currentMode = newMode;
                     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
@@ -3954,13 +4555,13 @@
                     (HP lama: <code style="font-size:11px;">WhatsApp/Media/.Statuses</code>)<br><br>
                     3. Kalau foldernya tidak kelihatan, aktifkan dulu "Tampilkan file tersembunyi" di file manager HP.<br><br>
                     Di Chrome/Edge <b>desktop</b>, setelah dipilih sekali status baru bakal otomatis muncul tiap kamu buka tab ini. Di <b>HP</b> folder/file-nya perlu dipilih manual tiap kali — itu batasan browser HP, bukan error.`;
-                waActionBtn.textContent = '📂 Pilih Folder Status WhatsApp';
+                waActionBtn.innerHTML = icon('folder') + ' Pilih Folder Status WhatsApp';
                 waIntroCard.style.display = '';
                 waToolbar.style.display = 'none';
             } else if (mode === 'needPermission') {
                 waCardTitle.textContent = 'Lanjutkan Akses Folder';
                 waCardDesc.innerHTML = 'Browser minta konfirmasi ulang buat baca folder status WA kamu. Foldernya sudah tersimpan, tinggal klik sekali — nggak perlu cari folder lagi.';
-                waActionBtn.textContent = '🔓 Lanjutkan';
+                waActionBtn.innerHTML = icon('lock') + ' Lanjutkan';
                 waIntroCard.style.display = '';
                 waToolbar.style.display = 'none';
             } else if (mode === 'unsupported') {
@@ -3971,7 +4572,7 @@
                     <code style="display:block; margin:6px 0; padding:8px; background:var(--bg); border-radius:8px; font-size:11px; word-break:break-all;">Android/media/com.whatsapp/WhatsApp/Media/.Statuses</code>
                     (HP lama: <code style="font-size:11px;">WhatsApp/Media/.Statuses</code>)<br><br>
                     3. Kalau foldernya tidak kelihatan/bisa dipilih — ini sering terjadi di Android karena foldernya tersembunyi — aktifkan \"Tampilkan file tersembunyi\" di file manager, atau pakai tombol <b>Pilih file status manual</b> di bawah dan pilih foto/video statusnya langsung.`;
-                waActionBtn.textContent = '📂 Pilih Folder Status WhatsApp';
+                waActionBtn.innerHTML = icon('folder') + ' Pilih Folder Status WhatsApp';
                 waIntroCard.style.display = '';
                 waToolbar.style.display = 'none';
             } else if (mode === 'loading') {
@@ -4045,10 +4646,12 @@
                 waPanel.classList.remove('show');
                 igWrap.style.display = '';
                 waStatusBtn.classList.remove('active');
+                igTabBtn.classList.add('active');
             } else {
                 waPanel.classList.add('show');
                 igWrap.style.display = 'none';
                 waStatusBtn.classList.add('active');
+                igTabBtn.classList.remove('active');
                 waInit();
             }
             navMenu.classList.remove('open');
@@ -4187,7 +4790,7 @@
                 dlBtn.className = 'dl-btn';
                 dlBtn.href = objUrl;
                 dlBtn.download = file.name;
-                dlBtn.innerHTML = `<span class="dl-text">⬇ Unduh</span>`;
+                dlBtn.innerHTML = icon('download') + '<span class="dl-text">Unduh</span>';
                 rightGroup.appendChild(dlBtn);
                 body.appendChild(rightGroup);
 
@@ -4216,10 +4819,12 @@
                 ytPanel.classList.remove('show');
                 igWrap.style.display = '';
                 ytStatusBtn.classList.remove('active');
+                igTabBtn.classList.add('active');
             } else {
                 ytPanel.classList.add('show');
                 igWrap.style.display = 'none';
                 ytStatusBtn.classList.add('active');
+                igTabBtn.classList.remove('active');
             }
             navMenu.classList.remove('open');
             burgerBtn.classList.remove('open');
@@ -4297,7 +4902,7 @@
                 dlBtn.href = opt.url;
                 dlBtn.target = '_blank';
                 dlBtn.rel = 'noopener';
-                dlBtn.innerHTML = `<span class="dl-text">⬇ ${opt.quality} (${opt.ext})</span>`;
+                dlBtn.innerHTML = icon('download') + `<span class="dl-text">${opt.quality} (${opt.ext})</span>`;
                 body.appendChild(dlBtn);
             });
 
@@ -4307,7 +4912,7 @@
                 dlBtn.href = data.audio_option.url;
                 dlBtn.target = '_blank';
                 dlBtn.rel = 'noopener';
-                dlBtn.innerHTML = `<span class="dl-text">🎵 Audio (${data.audio_option.ext})</span>`;
+                dlBtn.innerHTML = icon('music') + `<span class="dl-text">Audio (${data.audio_option.ext})</span>`;
                 body.appendChild(dlBtn);
             }
 
@@ -4338,36 +4943,22 @@
             }
         }
 
-        // ============================================================
-        //  11. THEME
-        // ============================================================
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            themeLabel.textContent = theme === 'hacker' ? t('themeHacker') : t('themeDark');
-            try { localStorage.setItem('ig-downriss-theme', theme); } catch (e) {}
-        }
+        // Mode Dark/Hacker sudah dihapus: hanya Neon Pop Seimbang/Ngegas.
+        // Bersihkan sisa tema lama dari penyimpanan pengguna lama.
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.removeItem('ig-downriss-theme'); } catch (e) {}
 
-        themeSwitch.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme') || 'dark';
-            applyTheme(current === 'hacker' ? 'dark' : 'hacker');
-            if (soundEnabled) playSound('click');
-        });
-
-        (function initTheme() {
-            let saved = 'dark';
-            try { saved = localStorage.getItem('ig-downriss-theme') || 'dark'; } catch (e) {}
-            applyTheme(saved);
-        })();
 
         // Saklar Neon Pop: default Seimbang, geser untuk Ngegas.
         const popSwitch = document.getElementById('popSwitch');
-        const popLabel = document.getElementById('popLabel');
+        const popIcon = document.getElementById('popIcon');
 
         function applyPopMode(mode) {
             const ngegas = mode === 'ngegas';
             document.documentElement.setAttribute('data-pop', ngegas ? 'ngegas' : 'seimbang');
             popSwitch.setAttribute('aria-checked', ngegas ? 'true' : 'false');
-            popLabel.textContent = ngegas ? '🔥 Ngegas' : '⚡ Seimbang';
+            popIcon.innerHTML = icon(ngegas ? 'flame' : 'bolt');
+            popSwitch.title = ngegas ? 'Ngegas' : 'Seimbang';
             try { localStorage.setItem('ig-downriss-pop', ngegas ? 'ngegas' : 'seimbang'); } catch (e) {}
         }
 
@@ -4817,7 +5408,7 @@
 
                 const zoomInd = document.createElement('div');
                 zoomInd.className = 'zoom-indicator';
-                zoomInd.textContent = t('zoom');
+                zoomInd.innerHTML = icon('search') + ' ' + t('zoom');
                 wrapper.appendChild(zoomInd);
 
                 wrapper.addEventListener('click', () => {
@@ -4844,7 +5435,7 @@
                         backdrop-filter: blur(4px);
                         z-index: 2;
                     `;
-                    storyBadge.textContent = `📸 ${t('story')}`;
+                    storyBadge.innerHTML = icon('camera') + ' ' + t('story');
                     wrapper.appendChild(storyBadge);
                 }
 
@@ -4872,7 +5463,7 @@
                 const typeLabel = item.type === 'video' ? t('video') : t('foto');
                 infoHtml += `<span><span class="label">${t('tipe')}</span> <span class="value">${typeLabel}</span></span>`;
                 if (item.isStory) {
-                    infoHtml += `<span><span class="label">📌</span> <span class="value" style="color:var(--accent);">${t('story')}</span></span>`;
+                    infoHtml += `<span><span class="label">${icon('camera')}</span> <span class="value" style="color:var(--accent);">${t('story')}</span></span>`;
                 }
                 infoDiv.innerHTML = infoHtml;
                 card.appendChild(infoDiv);
@@ -4888,7 +5479,7 @@
 
                 const openIg = document.createElement('button');
                 openIg.className = 'open-ig-btn';
-                openIg.innerHTML = t('bukaIg');
+                openIg.innerHTML = icon('instagram') + ' ' + t('bukaIg');
                 openIg.title = 'Buka postingan asli di Instagram';
                 openIg.addEventListener('click', () => {
                     if (lastLink) window.open(lastLink, '_blank', 'noopener');
@@ -4896,15 +5487,15 @@
 
                 const copyBtn = document.createElement('button');
                 copyBtn.className = 'copy-btn';
-                copyBtn.innerHTML = t('copyLink');
+                copyBtn.innerHTML = icon('copy') + ' ' + t('copyLink');
                 copyBtn.title = 'Salin link media ke clipboard';
                 copyBtn.addEventListener('click', async () => {
                     try {
                         await navigator.clipboard.writeText(item.url);
-                        copyBtn.innerHTML = t('copied');
+                        copyBtn.innerHTML = icon('check') + ' ' + t('copied');
                         copyBtn.classList.add('copied');
                         setTimeout(() => {
-                            copyBtn.innerHTML = t('copyLink');
+                            copyBtn.innerHTML = icon('copy') + ' ' + t('copyLink');
                             copyBtn.classList.remove('copied');
                         }, 2000);
                         if (soundEnabled) playSound('success');
@@ -4915,10 +5506,10 @@
                         textarea.select();
                         document.execCommand('copy');
                         document.body.removeChild(textarea);
-                        copyBtn.innerHTML = t('copied');
+                        copyBtn.innerHTML = icon('check') + ' ' + t('copied');
                         copyBtn.classList.add('copied');
                         setTimeout(() => {
-                            copyBtn.innerHTML = t('copyLink');
+                            copyBtn.innerHTML = icon('copy') + ' ' + t('copyLink');
                             copyBtn.classList.remove('copied');
                         }, 2000);
                     }
@@ -4965,14 +5556,14 @@
         updateUIStrings();
         updatePlaceholder();
 
-        console.log('🚀 IG Downriss siap!');
-        console.log('🎮 Mode Game: ' + (gameMode ? 'ON' : 'OFF'));
-        console.log('🔊 Suara: ' + (soundEnabled ? 'ON' : 'OFF') + ' | Volume: ' + volumeLevel + '%');
-        console.log('🌐 Bahasa: ' + currentLang.toUpperCase());
-        console.log('🖼️ Lightbox: Klik thumbnail untuk preview fullscreen');
-        console.log('⌨️ Shortcuts: Ctrl+Enter fetch, Ctrl+K fokus, Esc tutup');
-        console.log('💾 History: Ekspor/Impor riwayat tersedia');
-        console.log('🔊 Volume slider di navbar untuk mengatur keras suara');
+        console.log('IG Downriss siap!');
+        console.log('Mode Game: ' + (gameMode ? 'ON' : 'OFF'));
+        console.log('Suara: ' + (soundEnabled ? 'ON' : 'OFF') + ' | Volume: ' + volumeLevel + '%');
+        console.log('Bahasa: ' + currentLang.toUpperCase());
+        console.log('Lightbox: Klik thumbnail untuk preview fullscreen');
+        console.log('⌨Shortcuts: Ctrl+Enter fetch, Ctrl+K fokus, Esc tutup');
+        console.log('History: Ekspor/Impor riwayat tersedia');
+        console.log('Volume slider di navbar untuk mengatur keras suara');
     </script>
 </body>
 </html>
