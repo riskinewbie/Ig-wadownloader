@@ -149,91 +149,134 @@ def scrape():
     if not url:
         return jsonify({"error": "URL harus link video YouTube yang valid"}), 400
 
-    ydl_opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "skip_download": True,
-        "noplaylist": True,
-        "socket_timeout": 15,
-        "retries": 1,
-        # Berpura-pura jadi app Android YouTube, bukan browser web biasa —
-        # client Android ini biasanya tidak kena pemeriksaan "sign in to
-        # confirm you're not a bot" yang sering muncul dari IP server cloud.
-        "extractor_args": {
-            "youtube": {
-                "player_client": ["android", "web"],
-            }
-        },
-    }
-    try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-
-        formats = info.get("formats", [])
-
-        # Format "progresif" = video + audio jadi 1 file (paling gampang buat
-        # didownload langsung, walau kualitas maksimalnya biasanya cuma 720p —
-        # ini batasan dari YouTube sendiri, bukan batasan kode kita).
-        progressive = [
-            f
-            for f in formats
-            if f.get("acodec") != "none" and f.get("vcodec") != "none" and f.get("url")
-        ]
-        progressive.sort(key=lambda f: f.get("height") or 0, reverse=True)
-
-        video_options = []
-        seen_heights = set()
-        for f in progressive:
-            h = f.get("height")
-            if h in seen_heights:
-                continue
-            seen_heights.add(h)
-            video_options.append(
-                {
-                    "quality": f"{h}p" if h else (f.get("format_note") or "?"),
-                    "ext": f.get("ext"),
-                    "url": f.get("url"),
-                    "filesize": f.get("filesize") or f.get("filesize_approx"),
+    # Coba beberapa client YouTube bergantian. Client Android biasanya
+    # lolos pemeriksaan bot dari IP server cloud; client lain jadi cadangan
+    # kalau format dari client pertama kosong/ditolak.
+    client_attempts = [
+        ["android", "web"],
+        ["android_vr"],
+        ["ios"],
+        ["tv"],
+        ["web_safari"],
+    ]
+    info = None
+    last_error = None
+    for clients in client_attempts:
+        ydl_opts = {
+            "quiet": True,
+            "no_warnings": True,
+            "skip_download": True,
+            "noplaylist": True,
+            "socket_timeout": 15,
+            "retries": 1,
+            "extractor_args": {
+                "youtube": {
+                    "player_client": clients,
                 }
-            )
+            },
+        }
+        try:
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                candidate = ydl.extract_info(url, download=False)
+            formats = candidate.get("formats", []) if candidate else []
+            usable = [
+                f for f in formats
+                if f.get("url") and f.get("acodec") != "none"
+            ]
+            if usable:
+                info = candidate
+                break
+            last_error = yt_dlp.utils.DownloadError("No usable formats")
+        except yt_dlp.utils.DownloadError as exc:
+            last_error = exc
+            message = str(exc).lower()
+            # Video memang tidak tersedia: client lain tidak akan membantu.
+            if any(text in message for text in (
+                "video unavailable", "this video is unavailable",
+                "private video", "video is private", "removed by the uploader",
+                "account associated with this video has been terminated",
+            )):
+                break
 
-        # Audio-only (buat opsi "download audio saja")
-        audio_only = [
-            f
-            for f in formats
-            if f.get("acodec") != "none" and f.get("vcodec") == "none" and f.get("url")
-        ]
-        audio_only.sort(key=lambda f: f.get("abr") or 0, reverse=True)
-        best_audio = audio_only[0] if audio_only else None
+    if info is None:
+        message = str(last_error or "").lower()
+        app.logger.warning("yt-scrape: gagal untuk %s: %s", url, last_error)
+        if any(text in message for text in (
+            "video unavailable", "this video is unavailable",
+            "private video", "video is private", "removed by the uploader",
+            "account associated with this video has been terminated",
+        )):
+            return jsonify({
+                "error": "Video ini tidak tersedia untuk diambil. Link-nya mungkin benar, tapi videonya bisa saja private, sudah dihapus, atau hanya bisa dibuka dari akun/wilayah tertentu."
+            }), 404
+        if "sign in to confirm" in message or "not a bot" in message:
+            return jsonify({
+                "error": "YouTube sedang membatasi server kami. Coba lagi beberapa menit lagi."
+            }), 503
+        if "age" in message and ("confirm" in message or "restricted" in message):
+            return jsonify({
+                "error": "Video ini dibatasi usia, jadi tidak bisa diambil tanpa login YouTube."
+            }), 403
+        if "live event will begin" in message or "premieres in" in message:
+            return jsonify({
+                "error": "Video ini belum mulai (live/premiere), coba lagi setelah tayang."
+            }), 400
+        return jsonify({
+            "error": "Gagal mengambil video dari YouTube. Coba lagi sebentar lagi, atau coba link video lain."
+        }), 502
 
-        return jsonify(
+    formats = info.get("formats", [])
+
+    # Format "progresif" = video + audio jadi 1 file (paling gampang buat
+    # didownload langsung, walau kualitas maksimalnya biasanya cuma 720p —
+    # ini batasan dari YouTube sendiri, bukan batasan kode kita).
+    progressive = [
+        f
+        for f in formats
+        if f.get("acodec") != "none" and f.get("vcodec") != "none" and f.get("url")
+    ]
+    progressive.sort(key=lambda f: f.get("height") or 0, reverse=True)
+
+    video_options = []
+    seen_heights = set()
+    for f in progressive:
+        h = f.get("height")
+        if h in seen_heights:
+            continue
+        seen_heights.add(h)
+        video_options.append(
             {
-                "title": info.get("title", ""),
-                "thumbnail": info.get("thumbnail", ""),
-                "duration": info.get("duration", 0),
-                "video_options": video_options,
-                "audio_option": (
-                    {
-                        "ext": best_audio.get("ext"),
-                        "url": best_audio.get("url"),
-                        "filesize": best_audio.get("filesize")
-                        or best_audio.get("filesize_approx"),
-                    }
-                    if best_audio
-                    else None
-                ),
+                "quality": f"{h}p" if h else (f.get("format_note") or "?"),
+                "ext": f.get("ext"),
+                "url": f.get("url"),
+                "filesize": f.get("filesize") or f.get("filesize_approx"),
             }
         )
-    except yt_dlp.utils.DownloadError:
-        app.logger.warning("yt-scrape: DownloadError untuk %s", url)
-        return (
-            jsonify(
+
+    # Audio-only (buat opsi "download audio saja")
+    audio_only = [
+        f
+        for f in formats
+        if f.get("acodec") != "none" and f.get("vcodec") == "none" and f.get("url")
+    ]
+    audio_only.sort(key=lambda f: f.get("abr") or 0, reverse=True)
+    best_audio = audio_only[0] if audio_only else None
+
+    return jsonify(
+        {
+            "title": info.get("title", ""),
+            "thumbnail": info.get("thumbnail", ""),
+            "duration": info.get("duration", 0),
+            "video_options": video_options,
+            "audio_option": (
                 {
-                    "error": "Gagal mengambil video. Cek link, atau videonya mungkin private/dibatasi wilayah."
+                    "ext": best_audio.get("ext"),
+                    "url": best_audio.get("url"),
+                    "filesize": best_audio.get("filesize")
+                    or best_audio.get("filesize_approx"),
                 }
+                if best_audio
+                else None
             ),
-            400,
-        )
-    except Exception:
-        app.logger.exception("yt-scrape: error tak terduga")
-        return jsonify({"error": "Terjadi kesalahan tak terduga."}), 500
+        }
+    )
