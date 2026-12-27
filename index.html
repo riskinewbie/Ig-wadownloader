@@ -321,7 +321,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: url('mrrobot.jpg');
+            background-image: url('mrrobot.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -3894,6 +3894,175 @@
             .feature-chips button .ic {
                 width: 14px;
                 height: 14px;
+            }
+        }
+
+        /* ============================================================
+           PERFORMA SCROLL + TAMPILAN DESKTOP
+           ============================================================ */
+        body::before {
+            transform: translateZ(0);
+            opacity: 0.12;
+        }
+
+        /* Animasi tanpa henti dimatikan: hemat GPU, scroll lebih mulus.
+           Animasi masuk sekali dan animasi tombol tetap jalan. */
+        .feature-chips button,
+        .wrap .mode-pill,
+        .wa-panel .mode-pill,
+        .brand-logo {
+            animation: none;
+        }
+
+        .card,
+        .skeleton-card {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 420px;
+        }
+
+        @media (max-width: 900px), (pointer: coarse) {
+            /* Blur kaca adalah penyebab utama scroll patah-patah di HP.
+               Di layar sentuh diganti latar pekat yang tampilannya mirip. */
+            .navbar,
+            .nav-menu,
+            .menu-panel,
+            .input-row,
+            .mode-segment,
+            .feature-chips button,
+            .card,
+            .skeleton-card,
+            .wa-panel .wa-card,
+            .sheet-overlay,
+            .lightbox-overlay {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+
+            .navbar {
+                background: rgba(18, 13, 38, 0.96);
+            }
+
+            .nav-menu,
+            .mode-segment {
+                background: rgba(24, 18, 48, 0.94);
+            }
+
+            .input-row,
+            .card,
+            .wa-panel .wa-card {
+                background: rgba(26, 20, 52, 0.94);
+            }
+
+            .feature-chips button {
+                background: rgba(30, 24, 58, 0.94);
+            }
+
+            .feature-chips button.chip-on {
+                background: var(--pop);
+            }
+
+            html[data-pop="ngegas"] .feature-chips button {
+                background: #151522;
+            }
+
+            html[data-pop="ngegas"] .feature-chips button.chip-on {
+                background: #ff2e88;
+            }
+
+            .sheet-overlay {
+                background: rgba(5, 3, 16, 0.82);
+            }
+        }
+
+        /* ---------- Desktop ---------- */
+        @media (min-width: 1024px) {
+            .navbar,
+            .nav-menu {
+                width: min(1180px, calc(100% - 48px));
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .navbar {
+                margin-top: 18px;
+                padding: 10px 16px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .nav-menu {
+                margin-top: 12px;
+                padding: 5px;
+            }
+
+            .nav-menu button {
+                min-height: 44px;
+                font-size: 13px;
+            }
+
+            .wrap,
+            .wa-panel {
+                width: min(1180px, 100%);
+                max-width: 1180px;
+                padding: 54px 32px 84px;
+            }
+
+            h1 {
+                max-width: 920px;
+                font-size: clamp(64px, 6vw, 86px);
+                line-height: 0.98;
+            }
+
+            .sub {
+                max-width: 740px;
+                font-size: 17.5px;
+            }
+
+            .mode-segment {
+                max-width: 440px;
+            }
+
+            .mode-segment .mode-btn {
+                min-height: 46px;
+                font-size: 14px;
+            }
+
+            .input-row,
+            .hint,
+            .feature-chips,
+            .status,
+            .error {
+                max-width: 880px;
+            }
+
+            .feature-chips button {
+                min-height: 48px;
+                font-size: 12.5px;
+            }
+
+            .results {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 22px;
+                margin-top: 42px;
+            }
+
+            .sheet {
+                margin-bottom: 28px;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .navbar,
+            .nav-menu {
+                width: min(1240px, calc(100% - 64px));
+            }
+
+            .wrap,
+            .wa-panel {
+                width: min(1240px, 100%);
+                max-width: 1240px;
             }
         }
     </style>
