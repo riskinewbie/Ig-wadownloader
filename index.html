@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-pop="seimbang">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -2688,6 +2688,502 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* ============================================================
+           NEON POP SEIMBANG — 70% Neon Glass, 30% Bold Pop
+           Aksen kuning neon, stiker miring, bayangan tegas, huruf besar.
+           ============================================================ */
+        :root {
+            --pop: #f7ff3c;
+            --pop-ink: #111116;
+            --pop-shadow: 4px 4px 0 var(--pop);
+        }
+
+        body {
+            background:
+                radial-gradient(760px 460px at 8% -10%, rgba(255, 46, 136, 0.30), transparent 62%),
+                radial-gradient(820px 520px at 96% 2%, rgba(124, 58, 237, 0.32), transparent 62%),
+                radial-gradient(560px 380px at 50% 112%, rgba(247, 255, 60, 0.10), transparent 62%),
+                #090711;
+        }
+
+        .brand {
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+        }
+
+        .brand .dot {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 3px 3px 0 var(--pop);
+        }
+
+        .navbar,
+        .nav-menu {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .nav-menu button {
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            font-size: 13px;
+        }
+
+        .nav-menu button.active {
+            background: var(--pop);
+            color: var(--pop-ink);
+            box-shadow: 3px 3px 0 #ff2e88;
+        }
+
+        .mode-pill {
+            background: var(--pop);
+            color: var(--pop-ink);
+            border: 2px solid var(--pop-ink);
+            box-shadow: 3px 3px 0 #ff2e88;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transform: rotate(-2deg);
+        }
+
+        h1 {
+            max-width: 900px;
+            font-size: clamp(40px, 7.2vw, 72px);
+            line-height: 0.98;
+            text-transform: uppercase;
+            background: linear-gradient(95deg, #fff 8%, #ff8fb8 42%, #c084fc 72%, #fbbf24);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        h1 mark {
+            background: var(--pop);
+            color: var(--pop-ink);
+            -webkit-text-fill-color: var(--pop-ink);
+            padding: 0 10px;
+            border-radius: 8px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .input-row {
+            border: 1.5px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 6px 6px 0 var(--pop), 0 24px 50px rgba(0, 0, 0, 0.38);
+        }
+
+        .input-row:focus-within {
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 6px 6px 0 #ff2e88, 0 24px 50px rgba(0, 0, 0, 0.38), 0 0 0 4px rgba(255, 46, 136, 0.16);
+        }
+
+        button.primary {
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-weight: 950;
+        }
+
+        .feature-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 680px;
+            margin: 18px auto 0;
+        }
+
+        .feature-chips span {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text);
+            font-size: 11.5px;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .feature-chips span:nth-child(2) {
+            background: var(--pop);
+            color: var(--pop-ink);
+            border-color: var(--pop-ink);
+            box-shadow: 3px 3px 0 #ff2e88;
+            transform: rotate(-1.5deg);
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 6px 6px 0 rgba(255, 46, 136, 0.85), 0 24px 55px rgba(0, 0, 0, 0.45);
+        }
+
+        .dl-btn {
+            background: var(--pop);
+            color: var(--pop-ink);
+            border: 2px solid var(--pop-ink);
+            box-shadow: 3px 3px 0 #ff2e88;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-weight: 950;
+        }
+
+        .dl-btn:hover {
+            background: var(--pop);
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0 #ff2e88;
+        }
+
+        .dl-btn .dl-spinner {
+            border-color: rgba(17, 17, 22, 0.25);
+            border-top-color: var(--pop-ink);
+        }
+
+        .wa-panel .wa-card {
+            box-shadow: 6px 6px 0 rgba(37, 211, 102, 0.75), var(--shadow-card);
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--pop);
+            background: rgba(247, 255, 60, 0.10);
+        }
+
+        .toast {
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 5px 5px 0 rgba(255, 46, 136, 0.8), 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Tema hacker & game: aksen pop dimatikan, karakter aslinya kembali */
+        html[data-theme="hacker"] .mode-pill,
+        html[data-theme="hacker"] .nav-menu button.active,
+        html[data-theme="hacker"] .dl-btn,
+        html[data-theme="hacker"] .feature-chips span:nth-child(2) {
+            background: var(--accent);
+            color: #021207;
+            border-color: transparent;
+            box-shadow: var(--glow);
+            transform: none;
+        }
+
+        html[data-theme="hacker"] .input-row,
+        html[data-theme="hacker"] .card:hover,
+        html[data-theme="hacker"] .wa-panel .wa-card,
+        html[data-theme="hacker"] .toast {
+            box-shadow: var(--shadow-card);
+        }
+
+        html[data-theme="hacker"] h1 mark {
+            background: var(--accent);
+            color: #021207;
+            -webkit-text-fill-color: #021207;
+            border-radius: 2px;
+        }
+
+        html[data-game="on"] .mode-pill,
+        html[data-game="on"] .nav-menu button.active,
+        html[data-game="on"] .dl-btn {
+            background: #00ff41;
+            color: #001a08;
+            box-shadow: 0 0 14px rgba(0, 255, 65, 0.55);
+            transform: none;
+        }
+
+        html[data-game="on"] h1 mark {
+            background: #00ff41;
+            color: #001a08;
+            -webkit-text-fill-color: #001a08;
+            border-radius: 0;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: clamp(38px, 11.5vw, 52px);
+            }
+
+            .input-row {
+                box-shadow: 5px 5px 0 var(--pop), 0 20px 42px rgba(0, 0, 0, 0.38);
+            }
+
+            .feature-chips span {
+                padding: 7px 11px;
+                font-size: 10.5px;
+            }
+        }
+
+        /* ============================================================
+           SAKLAR NEON POP: Seimbang (default) ⇄ Ngegas + animasi
+           ============================================================ */
+        .pop-toggle {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex: 0 0 auto;
+            padding: 0 8px 0 14px;
+            border-left: 1px solid var(--border);
+        }
+
+        .pop-label {
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text);
+            white-space: nowrap;
+            transition: color 0.35s var(--ease), transform 0.35s var(--ease);
+        }
+
+        .pop-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            flex: 0 0 auto;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: linear-gradient(120deg, rgba(255, 46, 136, 0.35), rgba(124, 58, 237, 0.35));
+            cursor: pointer;
+            transition: background 0.45s var(--ease), border-color 0.45s var(--ease),
+                box-shadow 0.45s var(--ease), transform 0.2s var(--ease);
+        }
+
+        .pop-switch:hover {
+            transform: translateY(-1px) scale(1.04);
+            box-shadow: 3px 3px 0 rgba(247, 255, 60, 0.9);
+        }
+
+        .pop-switch:active {
+            transform: scale(0.94);
+        }
+
+        .pop-switch .pop-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            display: grid;
+            place-items: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--pop);
+            border: 2px solid var(--pop-ink);
+            color: var(--pop-ink);
+            font-size: 12px;
+            line-height: 1;
+            box-shadow: 2px 2px 0 #ff2e88;
+            transition: transform 0.55s cubic-bezier(0.34, 1.8, 0.64, 1),
+                background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+        }
+
+        html[data-pop="ngegas"] .pop-switch {
+            background: linear-gradient(120deg, #ff2e88, #7c3aed, #06b6d4);
+            border-color: #fff;
+            box-shadow: 3px 3px 0 var(--pop);
+        }
+
+        html[data-pop="ngegas"] .pop-switch .pop-thumb {
+            transform: translateX(28px) rotate(360deg) scale(1.1);
+            background: #fff;
+            box-shadow: 2px 2px 0 var(--pop-ink);
+        }
+
+        html[data-pop="ngegas"] .pop-label {
+            color: var(--pop);
+            transform: rotate(-2deg) scale(1.06);
+        }
+
+        /* Transisi halus saat saklar digeser */
+        body, .navbar, .nav-menu, .nav-menu button, .input-row, .card,
+        .wa-panel .wa-card, .feature-chips span, .mode-pill, .dl-btn,
+        button.primary, .secondary-btn, .wa-toolbar, .toast {
+            transition-property: background, background-color, border-color, box-shadow, color, transform;
+            transition-duration: 0.45s;
+            transition-timing-function: var(--ease);
+        }
+
+        /* ---------- Animasi masuk & hidup ---------- */
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(22px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .wrap .mode-pill, .wa-panel .mode-pill { animation: heroIn 0.55s var(--ease) both, stickerWiggle 4.5s ease-in-out 0.8s infinite; }
+        .wrap h1, .wa-panel h1 { animation: heroIn 0.6s var(--ease) 0.07s both; }
+        .wrap .sub, .wa-panel .sub { animation: heroIn 0.6s var(--ease) 0.14s both; }
+        .wrap .input-row, .wa-panel .input-row, .wa-panel .wa-card, .wa-panel .wa-toolbar { animation: heroIn 0.6s var(--ease) 0.21s both; }
+        .wrap .hint, .feature-chips { animation: heroIn 0.6s var(--ease) 0.28s both; }
+
+        @keyframes stickerWiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(1deg) translateY(-2px); }
+        }
+
+        @keyframes floaty {
+            from { transform: translateY(0); }
+            to { transform: translateY(-4px); }
+        }
+
+        .feature-chips span { animation: floaty 3.4s ease-in-out infinite alternate; }
+        .feature-chips span:nth-child(2) { animation-delay: 0.5s; }
+        .feature-chips span:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.18) rotate(12deg); }
+        }
+
+        .brand .dot { animation: dotPulse 3.2s ease-in-out infinite; }
+
+        @keyframes tabPop {
+            0% { transform: scale(0.92); }
+            60% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-menu button.active { animation: tabPop 0.38s var(--ease); }
+
+        @keyframes auroraShift {
+            0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+            50% { background-position: 18% 6%, 82% 10%, 42% 92%, 0 0; }
+        }
+
+        body {
+            background-size: 150% 150%, 150% 150%, 150% 150%, auto;
+            animation: auroraShift 16s ease-in-out infinite;
+        }
+
+        /* ---------- Mode NGEGAS: Bold Pop dominan ---------- */
+        html[data-pop="ngegas"] body {
+            background:
+                radial-gradient(680px 440px at 100% 0%, rgba(255, 46, 136, 0.42), transparent 62%),
+                radial-gradient(620px 420px at 0% 18%, rgba(6, 182, 212, 0.26), transparent 62%),
+                radial-gradient(560px 380px at 50% 112%, rgba(247, 255, 60, 0.16), transparent 62%),
+                #07070d;
+            background-size: 150% 150%, 150% 150%, 150% 150%, auto;
+        }
+
+        html[data-pop="ngegas"] .navbar,
+        html[data-pop="ngegas"] .nav-menu {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 5px 5px 0 rgba(255, 46, 136, 0.9), 0 18px 42px rgba(0, 0, 0, 0.4);
+        }
+
+        html[data-pop="ngegas"] .nav-menu button {
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            border-radius: 12px;
+            background: #151522;
+            box-shadow: 3px 3px 0 #7c3aed;
+        }
+
+        html[data-pop="ngegas"] .nav-menu button.active {
+            background: #ff2e88;
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 3px 3px 0 var(--pop);
+        }
+
+        html[data-pop="ngegas"] .mode-pill {
+            background: #06b6d4;
+            color: #061018;
+            border-color: #fff;
+            box-shadow: 4px 4px 0 #ff2e88;
+        }
+
+        html[data-pop="ngegas"] h1 {
+            font-size: clamp(44px, 8vw, 80px);
+            filter: drop-shadow(3px 3px 0 rgba(255, 46, 136, 0.55));
+        }
+
+        html[data-pop="ngegas"] h1 mark {
+            background: #fff;
+            box-shadow: 4px 4px 0 var(--pop);
+        }
+
+        html[data-pop="ngegas"] .input-row {
+            background: #fff;
+            border: 2px solid var(--pop-ink);
+            box-shadow: 7px 7px 0 var(--pop), 0 24px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        html[data-pop="ngegas"] .input-row:focus-within {
+            box-shadow: 7px 7px 0 #ff2e88, 0 24px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        html[data-pop="ngegas"] input[type="text"] {
+            color: var(--pop-ink);
+            font-weight: 650;
+        }
+
+        html[data-pop="ngegas"] input[type="text"]::placeholder {
+            color: #8a8798;
+        }
+
+        html[data-pop="ngegas"] button.primary {
+            background: linear-gradient(120deg, #7c3aed, #ff2e88);
+            border: 2px solid var(--pop-ink);
+        }
+
+        html[data-pop="ngegas"] .feature-chips span {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background: #151522;
+            box-shadow: 3px 3px 0 #06b6d4;
+        }
+
+        html[data-pop="ngegas"] .feature-chips span:nth-child(2) {
+            background: #ff2e88;
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 3px 3px 0 var(--pop);
+        }
+
+        html[data-pop="ngegas"] .card,
+        html[data-pop="ngegas"] .skeleton-card {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 6px 6px 0 rgba(255, 46, 136, 0.9), var(--shadow-card);
+        }
+
+        html[data-pop="ngegas"] .card:hover {
+            box-shadow: 8px 8px 0 var(--pop), 0 24px 55px rgba(0, 0, 0, 0.45);
+        }
+
+        html[data-pop="ngegas"] .wa-panel .wa-card {
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 7px 7px 0 rgba(37, 211, 102, 0.9), var(--shadow-card);
+        }
+
+        html[data-pop="ngegas"] .secondary-btn {
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 3px 3px 0 #06b6d4;
+        }
+
+        html[data-pop="ngegas"] .toast {
+            border: 2px solid #fff;
+            box-shadow: 5px 5px 0 var(--pop), 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Hacker/game tetap menang atas aksen ngegas */
+        html[data-theme="hacker"][data-pop="ngegas"] .nav-menu button.active,
+        html[data-theme="hacker"][data-pop="ngegas"] .mode-pill {
+            background: var(--accent);
+            color: #021207;
+            box-shadow: var(--glow);
+        }
+
+        html[data-theme="hacker"][data-pop="ngegas"] .input-row {
+            background: rgba(6, 14, 8, 0.86);
+            box-shadow: var(--shadow-card);
+        }
+
+        html[data-theme="hacker"][data-pop="ngegas"] input[type="text"] {
+            color: var(--text);
+        }
+
+        @media (max-width: 640px) {
+            .pop-toggle {
+                padding-left: 10px;
+            }
+
+            html[data-pop="ngegas"] h1 {
+                font-size: clamp(40px, 12.5vw, 56px);
+            }
+        }
     </style>
 </head>
 <body>
@@ -2744,21 +3240,27 @@
     </div>
 
     <div class="nav-menu" id="navMenu">
-        <button data-mode="foto" class="mode-btn active">1. Ambil Foto</button>
-        <button data-mode="video" class="mode-btn">2. Ambil Video</button>
+        <button data-mode="foto" class="mode-btn active">📸 Foto IG</button>
+        <button data-mode="video" class="mode-btn">🎬 Video IG</button>
         <button id="waStatusBtn">📱 WA Status</button>
         <button id="ytStatusBtn">▶️ YouTube</button>
-        <button id="backToIg">3. Kembali ke IG</button>
+        <button id="backToIg">↩ Kembali ke IG</button>
         <button id="gameModeBtn" style="color:var(--accent);">🎮 Mode Game</button>
         <div class="theme-toggle">
             <span class="theme-label" id="themeLabel">Dark Mode</span>
             <button class="switch" id="themeSwitch" aria-label="Ubah tema"></button>
         </div>
+        <div class="pop-toggle">
+            <span class="pop-label" id="popLabel">⚡ Seimbang</span>
+            <button class="pop-switch" id="popSwitch" role="switch" aria-checked="false" aria-label="Ganti mode Neon Pop Seimbang atau Ngegas">
+                <span class="pop-thumb">⚡</span>
+            </button>
+        </div>
     </div>
 
     <div class="wrap">
         <span class="mode-pill" id="modePill">Mode: Foto</span>
-        <h1 id="mainTitle">IG Downriss</h1>
+        <h1 id="mainTitle">Tempel link.<br>Ambil media. <mark>Gas!</mark></h1>
         <p class="sub" id="subText">Tempel link post, reel, story, atau carousel Instagram untuk mengambil link unduhannya.</p>
 
         <div class="input-row">
@@ -2769,6 +3271,11 @@
             </button>
         </div>
         <p class="hint" id="hintText">Hanya untuk konten publik. Hasil berupa link media, bukan file yang otomatis tersimpan.</p>
+        <div class="feature-chips" id="featureChips">
+            <span id="chip1">Tanpa login</span>
+            <span id="chip2">Kualitas asli</span>
+            <span id="chip3">Gratis</span>
+        </div>
 
         <div class="shortcut-hint">
             <kbd>Ctrl</kbd>+<kbd>Enter</kbd> ambil · <kbd>Ctrl</kbd>+<kbd>K</kbd> fokus input · <kbd>Esc</kbd> tutup preview
@@ -2786,7 +3293,7 @@
 
     <!-- WA STATUS PANEL -->
     <div class="wa-panel" id="waPanel">
-        <h1 id="waTitle">WA Status Downloader</h1>
+        <h1 id="waTitle">WA Status.<br>Ambil. <mark>Gas!</mark></h1>
         <p class="sub">Ambil foto/video status yang udah pernah kamu tonton, langsung dari folder .Statuses di HP kamu. File-nya tidak diunggah ke mana pun.</p>
 
         <div class="wa-toolbar" id="waToolbar">
@@ -2815,7 +3322,7 @@
 
     <!-- YOUTUBE PANEL -->
     <div class="wa-panel" id="ytPanel">
-        <h1>YouTube Downloader</h1>
+        <h1>YouTube.<br>Ambil. <mark>Gas!</mark></h1>
         <p class="sub">Tempel link video YouTube, pilih kualitas, lalu unduh.</p>
 
         <div class="input-row">
@@ -2871,9 +3378,10 @@
             id: {
                 modeFoto: 'Mode: Foto',
                 modeVideo: 'Mode: Video',
-                title: 'IG Downriss',
-                sub: 'Tempel link post, reel, story, atau carousel Instagram untuk mengambil link unduhannya.',
-                btnAmbil: 'Ambil',
+                titleHtml: 'Tempel link.<br>Ambil media. <mark>Gas!</mark>',
+                sub: 'Foto, reels, story, dan carousel Instagram — tempel link-nya, ambil medianya dalam hitungan detik.',
+                chip1: 'Tanpa login', chip2: 'Kualitas asli', chip3: 'Gratis',
+                btnAmbil: 'Ambil Media ↓',
                 hint: 'Hanya untuk konten publik. Hasil berupa link media, bukan file yang otomatis tersimpan.',
                 statusLoading: 'Mengambil data...',
                 errorEmpty: 'Tempel link Instagram dulu ya.',
@@ -2903,9 +3411,9 @@
                 gameModeOff: '🎮 Mode Game: OFF',
                 themeDark: 'Dark Mode',
                 themeHacker: 'Dark Neon Mode',
-                backToIg: '3. Kembali ke IG',
-                ambilFoto: '1. Ambil Foto',
-                ambilVideo: '2. Ambil Video',
+                backToIg: '↩ Kembali ke IG',
+                ambilFoto: '📸 Foto IG',
+                ambilVideo: '🎬 Video IG',
                 zoom: '🔍 Zoom',
                 infoNotAvailable: '—',
                 exportHistory: '💾 Ekspor',
@@ -2920,9 +3428,10 @@
             en: {
                 modeFoto: 'Mode: Photo',
                 modeVideo: 'Mode: Video',
-                title: 'IG Downriss',
-                sub: 'Paste Instagram post, reel, story, or carousel link to get download links.',
-                btnAmbil: 'Fetch',
+                titleHtml: 'Paste link.<br>Grab media. <mark>Go!</mark>',
+                sub: 'Instagram photos, reels, stories, and carousels — paste the link, grab the media in seconds.',
+                chip1: 'No login', chip2: 'Original quality', chip3: 'Free',
+                btnAmbil: 'Get Media ↓',
                 hint: 'For public content only. Results are media links, not auto-saved files.',
                 statusLoading: 'Fetching data...',
                 errorEmpty: 'Please paste an Instagram link.',
@@ -2952,9 +3461,9 @@
                 gameModeOff: '🎮 Game Mode: OFF',
                 themeDark: 'Dark Mode',
                 themeHacker: 'Dark Neon Mode',
-                backToIg: '3. Back to IG',
-                ambilFoto: '1. Get Photo',
-                ambilVideo: '2. Get Video',
+                backToIg: '↩ Back to IG',
+                ambilFoto: '📸 IG Photo',
+                ambilVideo: '🎬 IG Video',
                 zoom: '🔍 Zoom',
                 infoNotAvailable: '—',
                 exportHistory: '💾 Export',
@@ -2982,7 +3491,10 @@
 
         function updateUIStrings() {
             document.getElementById('modePill').textContent = currentMode === 'foto' ? t('modeFoto') : t('modeVideo');
-            document.getElementById('mainTitle').textContent = t('title');
+            document.getElementById('mainTitle').innerHTML = t('titleHtml');
+            document.getElementById('chip1').textContent = t('chip1');
+            document.getElementById('chip2').textContent = t('chip2');
+            document.getElementById('chip3').textContent = t('chip3');
             document.getElementById('subText').textContent = t('sub');
             document.getElementById('btnText').textContent = t('btnAmbil');
             document.getElementById('hintText').textContent = t('hint');
@@ -3845,6 +4357,30 @@
             let saved = 'dark';
             try { saved = localStorage.getItem('ig-downriss-theme') || 'dark'; } catch (e) {}
             applyTheme(saved);
+        })();
+
+        // Saklar Neon Pop: default Seimbang, geser untuk Ngegas.
+        const popSwitch = document.getElementById('popSwitch');
+        const popLabel = document.getElementById('popLabel');
+
+        function applyPopMode(mode) {
+            const ngegas = mode === 'ngegas';
+            document.documentElement.setAttribute('data-pop', ngegas ? 'ngegas' : 'seimbang');
+            popSwitch.setAttribute('aria-checked', ngegas ? 'true' : 'false');
+            popLabel.textContent = ngegas ? '🔥 Ngegas' : '⚡ Seimbang';
+            try { localStorage.setItem('ig-downriss-pop', ngegas ? 'ngegas' : 'seimbang'); } catch (e) {}
+        }
+
+        popSwitch.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-pop') || 'seimbang';
+            applyPopMode(current === 'ngegas' ? 'seimbang' : 'ngegas');
+            if (soundEnabled) playSound('click');
+        });
+
+        (function initPopMode() {
+            let saved = 'seimbang';
+            try { saved = localStorage.getItem('ig-downriss-pop') || 'seimbang'; } catch (e) {}
+            applyPopMode(saved);
         })();
 
         // ============================================================
