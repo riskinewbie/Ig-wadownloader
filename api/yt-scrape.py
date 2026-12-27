@@ -153,14 +153,15 @@ def scrape():
     # lolos pemeriksaan bot dari IP server cloud; client lain jadi cadangan
     # kalau format dari client pertama kosong/ditolak.
     client_attempts = [
-        ["android", "web"],
         ["android_vr"],
+        ["android", "web"],
+        ["android_sdkless"],
         ["ios"],
         ["tv"],
         ["web_safari"],
     ]
     info = None
-    last_error = None
+    errors = []
     for clients in client_attempts:
         ydl_opts = {
             "quiet": True,
@@ -184,14 +185,36 @@ def scrape():
                 if f.get("url") and f.get("acodec") != "none"
             ]
             if usable:
-                info = candidate
-                break
-            last_error = yt_dlp.utils.DownloadError("No usable formats")
+                if info is None:
+                    info = candidate
+                else:
+                    # Gabungkan format antar-client: satu client bisa memberi
+                    # video progresif, client lain memberi audio saja.
+                    known = {(f.get("format_id"), f.get("url")) for f in info.get("formats", [])}
+                    info["formats"] = info.get("formats", []) + [
+                        f for f in formats if (f.get("format_id"), f.get("url")) not in known
+                    ]
+                merged = info.get("formats", [])
+                has_video = any(
+                    f.get("url") and f.get("acodec") != "none" and f.get("vcodec") != "none"
+                    for f in merged
+                )
+                has_audio = any(
+                    f.get("url") and f.get("acodec") != "none" and f.get("vcodec") == "none"
+                    for f in merged
+                )
+                if has_video and has_audio:
+                    break
+                # Sudah dapat video tapi belum audio (atau sebaliknya):
+                # lanjut coba client berikutnya, maksimal tetap dibatasi
+                # daftar attempt di atas.
+                continue
+            errors.append(yt_dlp.utils.DownloadError("No usable formats"))
         except yt_dlp.utils.DownloadError as exc:
-            last_error = exc
+            errors.append(exc)
             message = str(exc).lower()
             # Video memang tidak tersedia: client lain tidak akan membantu.
-            if any(text in message for text in (
+            if info is None and any(text in message for text in (
                 "video unavailable", "this video is unavailable",
                 "private video", "video is private", "removed by the uploader",
                 "account associated with this video has been terminated",
@@ -199,8 +222,8 @@ def scrape():
                 break
 
     if info is None:
-        message = str(last_error or "").lower()
-        app.logger.warning("yt-scrape: gagal untuk %s: %s", url, last_error)
+        message = " ".join(str(e) for e in errors).lower()
+        app.logger.warning("yt-scrape: gagal untuk %s: %s", url, errors[-1] if errors else None)
         if any(text in message for text in (
             "video unavailable", "this video is unavailable",
             "private video", "video is private", "removed by the uploader",
