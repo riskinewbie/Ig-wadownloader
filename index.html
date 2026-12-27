@@ -41,132 +41,6 @@
             --shadow-card: 0 0 20px rgba(0, 255, 106, 0.08);
         }
 
-        /* ===== MODE GAME (EASTER EGG) ===== */
-        html[data-game="on"] {
-            --bg: #000000;
-            --panel: #0a0f0a;
-            --accent: #00ff41;
-            --accent-dim: #00ff4122;
-            --text: #00ff41;
-            --muted: #00cc33;
-            --border: #003d1a;
-            --font-mono: "Courier New", Consolas, monospace;
-            --glow: 0 0 8px #00ff41;
-            --radius: 0px;
-        }
-
-        html[data-game="on"] body {
-            font-family: "Courier New", Consolas, monospace;
-            background: #000000;
-            animation: matrixRain 0.5s steps(1) infinite;
-        }
-
-        html[data-game="on"] body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: repeating-linear-gradient(0deg,
-                    transparent,
-                    transparent 2px,
-                    rgba(0, 255, 65, 0.03) 2px,
-                    rgba(0, 255, 65, 0.03) 4px);
-            pointer-events: none;
-            z-index: 9998;
-            animation: scanline 0.1s linear infinite;
-        }
-
-        @keyframes scanline {
-            0% {
-                transform: translateY(0);
-            }
-            100% {
-                transform: translateY(4px);
-            }
-        }
-
-        @keyframes matrixRain {
-            0% {
-                text-shadow: 0 0 2px #00ff41, 0 0 4px #00ff41;
-            }
-            50% {
-                text-shadow: 0 0 4px #00ff41, 0 0 8px #00ff41, 0 0 12px #00ff41;
-            }
-            100% {
-                text-shadow: 0 0 2px #00ff41, 0 0 4px #00ff41;
-            }
-        }
-
-        html[data-game="on"] .brand .dot {
-            border-radius: 0;
-            animation: glitchDot 0.3s steps(2) infinite;
-        }
-
-        @keyframes glitchDot {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            25% {
-                transform: translate(-2px, 1px) scale(1.2);
-            }
-            50% {
-                transform: translate(2px, -1px) scale(0.8);
-            }
-            75% {
-                transform: translate(-1px, 2px) scale(1.1);
-            }
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-        }
-
-        html[data-game="on"] .toast {
-            border: 1px solid #00ff41;
-            box-shadow: 0 0 20px #00ff41, inset 0 0 20px #00ff4122;
-            border-radius: 0;
-            background: #000a00;
-            color: #00ff41;
-        }
-
-        .game-badge {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 48px;
-            font-weight: 900;
-            color: #00ff41;
-            text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41, 0 0 80px #00ff41;
-            z-index: 9999;
-            animation: glitchText 0.5s steps(2) infinite;
-            pointer-events: none;
-            font-family: "Courier New", monospace;
-        }
-
-        .game-badge.show {
-            display: block;
-        }
-
-        @keyframes glitchText {
-            0% {
-                transform: translate(-50%, -50%) skew(0deg);
-            }
-            25% {
-                transform: translate(-50%, -50%) skew(2deg);
-            }
-            50% {
-                transform: translate(-50%, -50%) skew(-2deg);
-            }
-            75% {
-                transform: translate(-50%, -50%) skew(1deg);
-            }
-            100% {
-                transform: translate(-50%, -50%) skew(0deg);
-            }
-        }
 
         /* ===== LIGHTBOX ===== */
         .lightbox-overlay {
@@ -184,111 +58,6 @@
             padding: 20px;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-        }
-
-        .lightbox-overlay.open {
-            display: flex;
-            animation: fadeIn 0.3s var(--ease-out) both;
-        }
-
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 1;
-            }
-        }
-
-        .lightbox-overlay .lightbox-content {
-            max-width: 90%;
-            max-height: 90%;
-            object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
-            cursor: default;
-            animation: zoomIn 0.35s var(--ease) both;
-        }
-
-        .lightbox-overlay .lightbox-content video {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 8px;
-        }
-
-        @keyframes zoomIn {
-            0% {
-                transform: scale(0.85);
-                opacity: 0;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .lightbox-overlay .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: #fff;
-            font-size: 40px;
-            font-weight: 300;
-            cursor: pointer;
-            transition: transform 0.2s var(--ease);
-            z-index: 100000;
-            background: none;
-            border: none;
-            font-family: inherit;
-            text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .lightbox-overlay .lightbox-close:hover {
-            transform: rotate(90deg) scale(1.1);
-        }
-
-        .lightbox-overlay .lightbox-counter {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 14px;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 6px 16px;
-            border-radius: 20px;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            font-family: var(--font-main);
-        }
-
-        .lightbox-overlay .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: #fff;
-            font-size: 36px;
-            padding: 12px 18px;
-            cursor: pointer;
-            border-radius: 50%;
-            transition: all 0.2s var(--ease-out);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-        }
-
-        .lightbox-overlay .lightbox-nav:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: translateY(-50%) scale(1.05);
-        }
-
-        .lightbox-overlay .lightbox-nav.prev {
-            left: 20px;
-        }
-
-        .lightbox-overlay .lightbox-nav.next {
-            right: 20px;
         }
 
         @media (max-width: 640px) {
@@ -516,9 +285,7 @@
                 min-width: 100px;
                 right: -10px;
             }
-            .game-badge {
-                font-size: 28px;
-            }
+
             .history-extra button {
                 font-size: 10px;
                 padding: 4px 8px;
@@ -2493,20 +2260,6 @@
             color: #021207;
         }
 
-        html[data-game="on"] .navbar,
-        html[data-game="on"] .nav-menu,
-        html[data-game="on"] .input-row,
-        html[data-game="on"] .card,
-        html[data-game="on"] .wa-panel .wa-card {
-            border-radius: 0;
-            background: rgba(0, 10, 2, 0.88);
-        }
-
-        html[data-game="on"] h1 {
-            background: none;
-            -webkit-text-fill-color: #00ff41;
-            color: #00ff41;
-        }
 
         /* ---------- Tablet ---------- */
         @media (max-width: 900px) {
@@ -2639,11 +2392,6 @@
                 right: 8px;
             }
 
-            .game-badge {
-                width: calc(100vw - 32px);
-                text-align: center;
-                font-size: clamp(24px, 8vw, 40px);
-            }
         }
 
         /* ---------- HP kecil ---------- */
@@ -2878,21 +2626,6 @@
             border-radius: 2px;
         }
 
-        html[data-game="on"] .mode-pill,
-        html[data-game="on"] .nav-menu button.active,
-        html[data-game="on"] .dl-btn {
-            background: #00ff41;
-            color: #001a08;
-            box-shadow: 0 0 14px rgba(0, 255, 65, 0.55);
-            transform: none;
-        }
-
-        html[data-game="on"] h1 mark {
-            background: #00ff41;
-            color: #001a08;
-            -webkit-text-fill-color: #001a08;
-            border-radius: 0;
-        }
 
         @media (max-width: 640px) {
             h1 {
@@ -3187,7 +2920,7 @@
 
         /* ============================================================
            NAVBAR BARU: saklar Seimbang/Ngegas selalu terlihat,
-           menu burger untuk bahasa/suara/volume/game.
+           menu burger untuk bahasa/suara/volume.
            Mode Dark/Hacker sudah dihapus.
            ============================================================ */
         .navbar {
@@ -3714,6 +3447,110 @@
             height: 13px;
             vertical-align: -2px;
         }
+
+        /* ============================================================
+           NAVBAR & MENU BAR LEBIH RAMPING
+           ============================================================ */
+        .navbar {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        .brand {
+            gap: 8px;
+            font-size: 16px;
+        }
+
+        .brand-logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 0 var(--pop);
+        }
+
+        .brand-logo .ic {
+            width: 18px;
+            height: 18px;
+        }
+
+        .navbar-right {
+            gap: 8px;
+        }
+
+        .pop-round,
+        .burger {
+            width: 38px;
+            height: 38px;
+        }
+
+        .pop-round .ic {
+            width: 18px;
+            height: 18px;
+        }
+
+        .burger {
+            gap: 3.5px;
+        }
+
+        .burger span {
+            width: 17px;
+            height: 2px;
+        }
+
+        .burger.open span:nth-child(1) {
+            transform: translateY(5.5px) rotate(45deg);
+        }
+
+        .burger.open span:nth-child(3) {
+            transform: translateY(-5.5px) rotate(-45deg);
+        }
+
+        .nav-menu {
+            margin-top: 10px;
+            padding: 4px;
+            border-radius: 18px;
+        }
+
+        .nav-menu button {
+            min-height: 38px;
+            padding: 7px 8px;
+            border-radius: 13px;
+            font-size: 12px;
+            gap: 6px;
+        }
+
+        .nav-menu button .ic {
+            width: 15px;
+            height: 15px;
+        }
+
+        .mode-pill {
+            padding: 6px 12px;
+            font-size: 10.5px;
+            margin-bottom: 14px;
+        }
+
+        .wrap {
+            padding-top: 26px;
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 7px 10px;
+            }
+
+            .pop-round,
+            .burger {
+                width: 37px;
+                height: 37px;
+            }
+
+            .nav-menu button {
+                min-height: 37px;
+                font-size: 11.5px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -3732,7 +3569,6 @@
             <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
             <symbol id="i-volume-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10H4z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5m0-5-5 5"/></symbol>
             <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
-            <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.3-.6-3-1.5H9C8.3 16.4 7.2 17 6 17a4 4 0 0 1-4-4 5 5 0 0 1 5-5z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r="0.7" fill="currentColor"/><circle cx="18.5" cy="14" r="0.7" fill="currentColor"/></symbol>
             <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5"/></symbol>
             <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19.5h16"/></symbol>
             <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M4 19.5h16"/></symbol>
@@ -3800,14 +3636,12 @@
                         <button class="history-clear" id="clearHistory"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Hapus Semua Riwayat</button>
                     </div>
                 </div>
-                <button class="menu-action" id="gameModeBtn"><svg class="ic" aria-hidden="true"><use href="#i-game"/></svg> Mode Game</button>
                 <button class="menu-action" id="backToIg"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg> Kembali ke IG</button>
             </div>
         </div>
     </nav>
 
     <!-- GAME BADGE -->
-    <div class="game-badge" id="gameBadge">MATRIX MODE</div>
 
     <!-- LIGHTBOX OVERLAY -->
     <div class="lightbox-overlay" id="lightboxOverlay">
@@ -3977,8 +3811,6 @@
                 clearHistory: 'Hapus Semua Riwayat',
                 soundOn: 'Suara Nyala',
                 soundOff: 'Suara Mati',
-                gameModeOn: 'Mode Game: ON',
-                gameModeOff: 'Mode Game: OFF',
                 backToIg: 'Kembali ke IG',
                 ambilFoto: 'Foto',
                 ambilVideo: 'Video',
@@ -4025,8 +3857,6 @@
                 clearHistory: 'Clear All History',
                 soundOn: 'Sound On',
                 soundOff: 'Sound Off',
-                gameModeOn: 'Game Mode: ON',
-                gameModeOff: 'Game Mode: OFF',
                 backToIg: 'Back to IG',
                 ambilFoto: 'Photo',
                 ambilVideo: 'Video',
@@ -4134,32 +3964,6 @@
             document.getElementById('soundIcon').title = soundEnabled ? t('soundOn') : t('soundOff');
             if (soundEnabled) playSound('success');
         });
-
-        // ============================================================
-        //  5. GAME MODE
-        // ============================================================
-        let gameMode = localStorage.getItem('ig-game-mode') === 'on';
-
-        function toggleGameMode() {
-            gameMode = !gameMode;
-            localStorage.setItem('ig-game-mode', gameMode ? 'on' : 'off');
-            document.documentElement.setAttribute('data-game', gameMode ? 'on' : 'off');
-            const badge = document.getElementById('gameBadge');
-            if (gameMode) {
-                badge.classList.add('show');
-                setTimeout(() => badge.classList.remove('show'), 2500);
-                document.getElementById('gameModeBtn').innerHTML = icon('game') + ' ' + t('gameModeOn');
-                if (soundEnabled) playSound('success');
-            } else {
-                document.getElementById('gameModeBtn').innerHTML = icon('game') + ' ' + t('gameModeOff');
-            }
-        }
-
-        document.getElementById('gameModeBtn').addEventListener('click', toggleGameMode);
-        if (gameMode) {
-            document.documentElement.setAttribute('data-game', 'on');
-            document.getElementById('gameModeBtn').innerHTML = icon('game') + ' Mode Game: ON';
-        }
 
         // ============================================================
         //  6. LANGUAGE DROPDOWN
@@ -4946,7 +4750,9 @@
         // Mode Dark/Hacker sudah dihapus: hanya Neon Pop Seimbang/Ngegas.
         // Bersihkan sisa tema lama dari penyimpanan pengguna lama.
         document.documentElement.removeAttribute('data-theme');
-        try { localStorage.removeItem('ig-downriss-theme'); } catch (e) {}
+        try { localStorage.removeItem('ig-downriss-theme');
+            localStorage.removeItem('ig-game-mode');
+            document.documentElement.removeAttribute('data-game'); } catch (e) {}
 
 
         // Saklar Neon Pop: default Seimbang, geser untuk Ngegas.
@@ -5557,7 +5363,6 @@
         updatePlaceholder();
 
         console.log('IG Downriss siap!');
-        console.log('Mode Game: ' + (gameMode ? 'ON' : 'OFF'));
         console.log('Suara: ' + (soundEnabled ? 'ON' : 'OFF') + ' | Volume: ' + volumeLevel + '%');
         console.log('Bahasa: ' + currentLang.toUpperCase());
         console.log('Lightbox: Klik thumbnail untuk preview fullscreen');
