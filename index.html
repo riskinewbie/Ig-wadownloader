@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>IG Downriss</title>
     <style>
         /* ===== VARIABEL & RESET ===== */
@@ -2152,8 +2153,12 @@
             document.getElementById('soundIcon').title = soundOn ? t('soundOn') : t('soundOff');
             document.querySelector('.history-clear').textContent = t('clearHistory');
             document.querySelector('#exportHistory').textContent = t('exportHistory');
-            document.querySelector('#importHistory').innerHTML = t('importHistory') +
-                ' <input type="file" id="importFile" accept=".json" />';
+            // Ganti teks tombol tanpa menghancurkan input file impor
+            // di dalamnya, supaya event listener impor tidak ikut hilang.
+            const importBtn = document.querySelector('#importHistory');
+            const importInput = importBtn.querySelector('input');
+            importBtn.textContent = t('importHistory') + ' ';
+            if (importInput) importBtn.appendChild(importInput);
         }
 
         // ============================================================

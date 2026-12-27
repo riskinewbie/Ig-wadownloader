@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Node / Vercel
+node_modules/
+.vercel/
+
+# Environment & secrets (jangan commit API key asli)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+
+# File patch lokal
+*.patch

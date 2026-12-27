@@ -25,10 +25,19 @@ Anda bisa menambahkan key di Vercel (Project Settings -> Environment Variables) 
 Dependensi untuk backend YouTube scraper terdaftar di `requirements.txt`:
 ```txt
 flask==3.0.3
-instaloader==4.13.1
 yt-dlp
 ```
 Vercel akan otomatis menginstal dependensi ini saat proses build.
+
+---
+
+### Keamanan & Penghemat Kuota API:
+Endpoint `/api/ig-proxy` dan `/api/yt-scrape` dilindungi supaya kuota API tidak cepat habis oleh request sampah/bot:
+- **Rate limit per IP**: default 30 request / 10 menit. Bisa diatur lewat env `RATE_LIMIT_MAX` dan `RATE_LIMIT_WINDOW_SECONDS`. Hitungannya disimpan di memori instance serverless, jadi ini penahan dasar — untuk batas global yang ketat pakai Vercel WAF atau Upstash Redis.
+- **Validasi URL ketat** sebelum memanggil layanan luar: link yang bukan konten IG/YouTube langsung ditolak tanpa memotong kuota.
+- **Cache CDN 1 jam** untuk hasil Instagram: link yang sama tidak memanggil RapidAPI lagi.
+- Request browser dari origin lain ditolak, dan detail error internal tidak diteruskan ke pengguna.
+- Contoh variabel lingkungan ada di `.env.example`. Jangan pernah commit API key asli ke repo.
 
 ---
 

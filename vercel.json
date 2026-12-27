@@ -6,10 +6,6 @@
       "destination": "/api/yt-scrape.py"
     },
     {
-      "src": "/api/ig-scrape",
-      "destination": "/api/ig-scrape.py"
-    },
-    {
       "src": "/api/ig-proxy",
       "destination": "/api/ig-proxy.js"
     },
