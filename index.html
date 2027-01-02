@@ -5426,6 +5426,65 @@
             }
         }
 
+        function sunoLoadScript(src) {
+            return new Promise((resolve, reject) => {
+                const el = document.createElement('script');
+                el.src = src; el.onload = resolve; el.onerror = reject;
+                document.head.appendChild(el);
+            });
+        }
+
+        // Berkas asli Suno format Opus-M4A, banyak pemutar HP tidak bisa
+        // memutarnya. Konversi ke MP3 langsung di browser pengguna.
+        let sunoFfmpeg = null;
+        async function sunoDownloadMp3(meta, btn) {
+            if (btn) btn.classList.add('downloading');
+            try {
+                showToast('Menyiapkan konversi MP3, tunggu sebentar ya...', 'success', 4000);
+                if (!window.FFmpegWASM) await sunoLoadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+                if (!window.FFmpegUtil) await sunoLoadScript('https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js');
+                const { FFmpeg } = window.FFmpegWASM;
+                const { fetchFile, toBlobURL } = window.FFmpegUtil;
+                const ffmpeg = new FFmpeg();
+                sunoFfmpeg = ffmpeg;
+                ffmpeg.on('progress', ({ progress }) => {
+                    const pct = Math.min(100, Math.max(0, Math.round(progress * 100)));
+                    if (btn) {
+                        const label = btn.querySelector('.dl-text');
+                        if (label) label.textContent = '🎵 Mengonversi MP3 ' + pct + '%';
+                    }
+                });
+                const base = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+                await ffmpeg.load({
+                    coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'),
+                    wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm'),
+                    classWorkerURL: await toBlobURL('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js', 'text/javascript')
+                });
+                showToast('Mengunduh lagu lalu mengonversi ke MP3...', 'success', 4000);
+                await ffmpeg.writeFile('lagu.m4a', await fetchFile(meta.audio));
+                await ffmpeg.exec(['-i', 'lagu.m4a', '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k', 'lagu.mp3']);
+                const data = await ffmpeg.readFile('lagu.mp3');
+                const blob = new Blob([data], { type: 'audio/mpeg' });
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = sunoSafeName(meta.title) + '.mp3';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                showToast('✅ ' + a.download + ' berhasil diunduh!', 'success', 3000);
+            } catch (e) {
+                showToast('Konversi MP3 gagal, mengunduh berkas aslinya...', 'success', 4000);
+                await sunoDownload(meta.audio, sunoSafeName(meta.title) + '.m4a', null);
+            } finally {
+                if (sunoFfmpeg) { try { sunoFfmpeg.terminate(); } catch (e) {} sunoFfmpeg = null; }
+                if (btn) {
+                    btn.classList.remove('downloading');
+                    const label = btn.querySelector('.dl-text');
+                    if (label) label.textContent = '🎵 Unduh MP3';
+                }
+            }
+        }
+
         function sunoRender(meta) {
             sunoResults.innerHTML = '';
             const card = document.createElement('div');
@@ -5472,12 +5531,8 @@
 
             const mp3Btn = document.createElement('button');
             mp3Btn.className = 'dl-btn';
-            const audioExt = /\.mp3(\?|$)/i.test(meta.audio) ? 'mp3' : 'm4a';
-            mp3Btn.innerHTML = '<span class="dl-spinner"></span><span class="dl-text">🎵 Unduh Audio (' + audioExt.toUpperCase() + ')</span>';
-            mp3Btn.addEventListener('click', () => {
-                const ext = /\.mp3(\?|$)/i.test(meta.audio) ? 'mp3' : 'm4a';
-                sunoDownload(meta.audio, sunoSafeName(meta.title) + '.' + ext, mp3Btn);
-            });
+            mp3Btn.innerHTML = '<span class="dl-spinner"></span><span class="dl-text">🎵 Unduh MP3</span>';
+            mp3Btn.addEventListener('click', () => sunoDownloadMp3(meta, mp3Btn));
             body.appendChild(mp3Btn);
 
             const coverBtn = document.createElement('button');

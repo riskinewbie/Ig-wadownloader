@@ -5,20 +5,11 @@
 const UUID = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36';
 
-async function fetchTimeout(url, options) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    return await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 async function resolveShort(code) {
-  const res = await fetchTimeout('https://suno.com/s/' + encodeURIComponent(code), {
+  const res = await fetch('https://suno.com/s/' + encodeURIComponent(code), {
     headers: { 'User-Agent': UA, Accept: 'text/html' },
-    redirect: 'follow'
+    redirect: 'follow',
+    signal: AbortSignal.timeout(8000)
   });
   const finalUrl = res.url || '';
   const inUrl = finalUrl.match(new RegExp('/song/(' + UUID.source + ')'));
@@ -43,8 +34,9 @@ module.exports = async (req, res) => {
     else return res.status(400).json({ error: 'Bukan link lagu Suno.' });
     if (!id) return res.status(404).json({ error: 'Link pendek tidak bisa diselesaikan. Pakai link lengkap suno.com/song/... ya.' });
 
-    const clipRes = await fetchTimeout('https://studio-api.prod.suno.com/api/clip/' + id, {
-      headers: { 'User-Agent': UA, Accept: 'application/json' }
+    const clipRes = await fetch('https://studio-api.prod.suno.com/api/clip/' + id, {
+      headers: { 'User-Agent': UA, Accept: 'application/json' },
+      signal: AbortSignal.timeout(8000)
     });
     if (!clipRes.ok) return res.status(404).json({ error: 'Lagu tidak ditemukan atau privat.' });
     const clip = await clipRes.json();
