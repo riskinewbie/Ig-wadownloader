@@ -1,17 +1,26 @@
 {
-  "version": 2,
-  "routes": [
-    {
-      "src": "/api/yt-scrape",
-      "destination": "/api/yt-scrape.py"
+    "functions": {
+        "api/suno.js": {
+            "maxDuration": 60
+        }
     },
-    {
-      "src": "/api/ig-proxy",
-      "destination": "/api/ig-proxy.js"
-    },
-    {
-      "src": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+    "routes": [
+        {
+            "destination": "/api/yt-scrape.py",
+            "src": "/api/yt-scrape"
+        },
+        {
+            "destination": "/api/ig-proxy.js",
+            "src": "/api/ig-proxy"
+        },
+        {
+            "destination": "/api/suno.js",
+            "src": "/api/suno"
+        },
+        {
+            "destination": "/index.html",
+            "src": "/(.*)"
+        }
+    ],
+    "version": 2
 }

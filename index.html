@@ -5364,7 +5364,7 @@
         async function sunoFetchMeta(id) {
             // Jalur publik tanpa login; semua boleh gagal (CORS/privat),
             // nanti jatuh ke pola CDN publik di bawah.
-            const meta = { id: id, title: '', cover: '', audio: '', duration: 0 };
+            const meta = { id: id, title: '', artist: '', cover: '', audio: '', duration: 0 };
             const tries = [
                 'https://studio-api.prod.suno.com/api/clip/' + id,
                 'https://suno.com/api/oembed?url=' + encodeURIComponent('https://suno.com/song/' + id)
@@ -5379,6 +5379,7 @@
                     const data = await res.json();
                     const clip = data.clip || data;
                     meta.title = clip.title || data.title || meta.title;
+                    meta.artist = clip.display_name || clip.handle || data.author_name || meta.artist;
                     meta.cover = clip.image_large_url || clip.image_url || data.thumbnail_url || meta.cover;
                     let mediaUrl = '';
                     const mediaUrls = clip.media_urls || data.media_urls;
@@ -5395,8 +5396,10 @@
                     if (meta.title || meta.audio) break;
                 } catch (e) { /* lanjut ke jalur berikutnya */ }
             }
-            meta.fallbackAudio = 'https://d2lwuy8qc234o3.cloudfront.net/1/clip/' + id + '.m4a';
-            if (!meta.audio) meta.audio = meta.fallbackAudio;
+            // Audio mentah CDN Suno masih terenkripsi dan tidak bisa
+            // diputar; selalu ambil lewat /api/suno yang mendekripsinya.
+            meta.fallbackAudio = '/api/suno?audio=' + id;
+            meta.audio = meta.fallbackAudio;
             if (!meta.cover) meta.cover = 'https://cdn2.suno.ai/image_' + id + '.jpeg';
             if (!meta.title) meta.title = 'Lagu Suno ' + id.slice(0, 8);
             return meta;
@@ -5508,7 +5511,7 @@
                 }
             }
             // Gagal: tampilkan sebabnya, jangan diam-diam memberi berkas asli
-            sunoErrorBox.textContent = 'Konversi MP3 gagal (' + errors.join('; ') + '). Berkas asli tetap diunduh, tapi mungkin tidak bisa diputar di pemutar bawaan HP.';
+            sunoErrorBox.textContent = 'Konversi MP3 gagal (' + errors.join('; ') + '). Berkas M4A aslinya tetap diunduh dan bisa diputar di pemutar HP.';
             sunoErrorBox.style.display = 'block';
             await sunoDownload(meta.audio, sunoSafeName(meta.title) + '.m4a', null);
         }
@@ -5541,8 +5544,11 @@
 
             const infoDiv = document.createElement('div');
             infoDiv.className = 'media-info';
-            infoDiv.innerHTML = '<span><span class="label">Durasi</span> <span class="value" id="sunoDuration">' +
+            infoDiv.innerHTML =
+                (meta.artist ? '<span><span class="label">Artis</span> <span class="value"></span></span>' : '') +
+                '<span><span class="label">Durasi</span> <span class="value" id="sunoDuration">' +
                 (meta.duration ? ytFormatSeconds(meta.duration) : '...') + '</span></span>';
+            if (meta.artist) infoDiv.querySelector('.value').textContent = meta.artist;
             card.appendChild(infoDiv);
 
             const frame = document.createElement('iframe');
@@ -5592,7 +5598,7 @@
                     const apiRes = await fetch('/api/suno?url=' + encodeURIComponent(sunoUrlInput.value.trim()));
                     if (apiRes.ok) {
                         meta = await apiRes.json();
-                        meta.fallbackAudio = 'https://d2lwuy8qc234o3.cloudfront.net/1/clip/' + meta.id + '.m4a';
+                        meta.fallbackAudio = '/api/suno?audio=' + meta.id;
                     }
                 } catch (e) { /* api belum terpasang: jatuh ke jalur lama */ }
                 if (!meta && parsed.id) meta = await sunoFetchMeta(parsed.id);
