@@ -4272,13 +4272,13 @@
         <p class="sub">Tempel link lagu Suno kamu, putar dulu, lalu unduh audio atau cover-nya.</p>
 
         <div class="input-row">
-            <input type="text" id="sunoUrlInput" placeholder="https://suno.com/song/..." autocomplete="off" />
+            <input type="text" id="sunoUrlInput" placeholder="https://suno.com/s/... atau /song/..." autocomplete="off" />
             <button class="primary" id="sunoGoBtn">
                 <span class="btn-text" id="sunoBtnText">Ambil</span>
                 <span class="btn-spinner"></span>
             </button>
         </div>
-        <p class="hint">Hanya untuk lagu publik. Pakai link lengkap suno.com/song/... dari tombol Share di Suno.</p>
+        <p class="hint">Hanya untuk lagu publik. Link pendek suno.com/s/... atau link lengkap suno.com/song/... sama-sama bisa.</p>
 
         <div class="status" id="sunoStatus">
             <div class="spinner"></div>
@@ -5349,9 +5349,8 @@
             if (!text) return { error: 'Tempel link lagu Suno dulu ya.' };
             const songMatch = text.match(/suno\.com\/song\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/);
             if (songMatch) return { id: songMatch[1].toLowerCase() };
-            if (/suno\.com\/s\//.test(text)) {
-                return { error: 'Itu link pendek Suno. Buka dulu link-nya, lalu salin link lengkap suno.com/song/... dari tombol Share.' };
-            }
+            const shortMatch = text.match(/suno\.com\/s\/([A-Za-z0-9_-]+)/);
+            if (shortMatch) return { code: shortMatch[1] };
             if (/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(text)) {
                 return { id: text.toLowerCase() };
             }
@@ -5459,26 +5458,13 @@
                 (meta.duration ? ytFormatSeconds(meta.duration) : '...') + '</span></span>';
             card.appendChild(infoDiv);
 
-            const audio = document.createElement('audio');
-            audio.className = 'suno-audio';
-            audio.controls = true;
-            audio.preload = 'metadata';
-            audio.src = meta.audio;
-            audio.addEventListener('loadedmetadata', () => {
-                const d = document.getElementById('sunoDuration');
-                if (d && audio.duration) d.textContent = ytFormatSeconds(audio.duration);
-            });
-            audio.addEventListener('error', () => {
-                if (meta.fallbackAudio && audio.src !== meta.fallbackAudio) {
-                    meta.audio = meta.fallbackAudio;
-                    audio.src = meta.audio;
-                    audio.load();
-                    return;
-                }
-                sunoErrorBox.textContent = 'Lagu tidak bisa diputar dari sini. Mungkin lagunya privat, sudah dihapus, atau jaringan lagi bermasalah. Cek lagi link-nya ya.';
-                sunoErrorBox.style.display = 'block';
-            });
-            card.appendChild(audio);
+            const frame = document.createElement('iframe');
+            frame.src = 'https://suno.com/embed/' + meta.id;
+            frame.title = meta.title;
+            frame.loading = 'lazy';
+            frame.allow = 'autoplay; encrypted-media';
+            frame.style.cssText = 'width:100%;height:240px;border:0;border-radius:12px;margin-top:12px;background:#000;';
+            card.appendChild(frame);
 
             const body = document.createElement('div');
             body.className = 'card-body';
@@ -5518,11 +5504,20 @@
             sunoBtnText.textContent = 'Mengambil...';
             sunoStatus.classList.add('show');
             try {
-                const meta = await sunoFetchMeta(parsed.id);
+                let meta = null;
+                try {
+                    const apiRes = await fetch('/api/suno?url=' + encodeURIComponent(sunoUrlInput.value.trim()));
+                    if (apiRes.ok) {
+                        meta = await apiRes.json();
+                        meta.fallbackAudio = 'https://d2lwuy8qc234o3.cloudfront.net/1/clip/' + meta.id + '.m4a';
+                    }
+                } catch (e) { /* api belum terpasang: jatuh ke jalur lama */ }
+                if (!meta && parsed.id) meta = await sunoFetchMeta(parsed.id);
+                if (!meta) throw new Error('api');
                 sunoRender(meta);
                 if (soundEnabled) playSound('success');
             } catch (err) {
-                sunoErrorBox.textContent = 'Gagal mengambil lagu. Cek koneksi dan link-nya, lalu coba lagi ya.';
+                sunoErrorBox.textContent = parsed.code ? 'Link pendeknya belum bisa diselesaikan dari sini. Buka dulu link-nya, lalu tempel link lengkap suno.com/song/... ya.' : 'Gagal mengambil lagu. Cek koneksi dan link-nya, lalu coba lagi ya.';
                 sunoErrorBox.style.display = 'block';
             } finally {
                 sunoGoBtn.disabled = false;
